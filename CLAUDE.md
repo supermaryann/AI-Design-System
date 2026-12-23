@@ -4,7 +4,7 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Current phase
 
-Phase 0, setup. Update this line when the system owner confirms QA for a phase.
+Phase 1, foundations. Inputs are in `docs/foundations.md`. Update this line when the system owner confirms QA for a phase.
 
 0. Repo and Figma library file
 1. Foundations: brand inputs and the first component list
@@ -52,7 +52,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - Name by role, never by appearance.
 - Themes remap only the semantic tier.
 - Every semantic token has a `$description`: what it is for and what it is not for.
-- Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. The working target is WCAG 2.2 AA, not yet confirmed.
+- Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. The target is WCAG 2.2 AA.
 - Never edit generated output by hand. Figma variables mirror the token build.
 
 ## Component rules
