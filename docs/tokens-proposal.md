@@ -2,7 +2,7 @@
 
 Phase 2. Status: **proposal, waiting for the system owner's approval.** Merging this file approves every name, value and description in it. No token files exist yet; they are written after approval.
 
-92 semantic tokens: 50 color, 11 type, 11 spacing, 8 size, 8 shape and opacity, 2 shadow, 2 breakpoints. Each is there because one of the 18 approved components or six key screens needs it.
+93 semantic tokens: 50 color, 11 type, 12 spacing, 8 size, 8 shape and opacity, 2 shadow, 2 breakpoints. Each is there because one of the 18 approved components or six key screens needs it.
 
 ## Decisions that need your approval
 
@@ -154,6 +154,7 @@ Three screen ranges, using Tailwind's own `md` and `xl` widths:
 | `space.inset.sm` | 8 | Padding inside badges, menu items and small controls | Cards |
 | `space.inset.md` | 16 | Side padding in fields, buttons and table cells; alert padding | Page edges |
 | `space.inset.lg` | 24 | Padding inside cards and dialogs | Controls |
+| `space.gap.2xs` | 2 | Title to its subtitle, two lines in one table cell | Separate items; padding |
 | `space.gap.xs` | 4 | Label to its field, field to its help text | Separate items |
 | `space.gap.sm` | 8 | Icon to text, button to button | Fields in a form |
 | `space.gap.md` | 16 | Field to field, title to its content | Sections |
