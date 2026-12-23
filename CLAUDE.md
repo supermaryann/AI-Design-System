@@ -4,7 +4,7 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Current phase
 
-Phase 1, foundations. Inputs are in `docs/foundations.md`. Update this line when the system owner confirms QA for a phase.
+Phase 2, settle the tokens. Foundations are approved in `docs/foundations.md`. The token proposal is `docs/tokens-proposal.md`; write no token files until it is approved. Update this line when the system owner confirms QA for a phase.
 
 0. Repo and Figma library file
 1. Foundations: brand inputs and the first component list

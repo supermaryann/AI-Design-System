@@ -1,8 +1,8 @@
 # Foundations
 
-Phase 1 inputs for the design system. Status: **draft, waiting for the system owner's approval.**
+Phase 1 inputs for the design system. Status: **approved on 2026-12-23** by merging PR 1. That covers the items marked **Proposed**.
 
-This file records what the tokens must express. It sets no token values or token names; those are phase 2. Items marked **Proposed** are not decisions until approved.
+This file records what the tokens must express. It sets no token values or token names; those are phase 2.
 
 ## Product
 
@@ -85,7 +85,7 @@ Nothing changes now. The playground doesn't use Expo Router and isn't meant to b
 
 ## First component list
 
-**Proposed.** Every name below needs approval before it is used in code or Figma. Each component gets a spec in phase 5 before any code.
+Every name below is approved. Each component gets a spec in phase 5 before any code.
 
 On = onboarding, Da = dashboard, De = details, Pr = processing/loading, Ma = marketing homepage, Br = discovery/browsing.
 
