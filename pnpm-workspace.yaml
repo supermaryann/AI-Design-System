@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version of each shared dependency across the repo.
+# Duplicate React or React Native versions break the app at runtime.
+catalog:
+  "@types/react": ~19.3.0
+  react: 19.3.0
+  react-native: 0.88.2
+  typescript: ~6.0.3

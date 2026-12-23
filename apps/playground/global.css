@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+/* Tailwind only scans this app by default, so shared packages are listed here. */
+@source '../../packages/ui/src';
