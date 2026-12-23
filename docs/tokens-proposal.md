@@ -1,13 +1,13 @@
 # Token proposal
 
-Phase 2. Status: **proposal, waiting for the system owner's approval.** Merging this file approves every name, value and description in it. No token files exist yet; they are written after approval.
+Phase 2. Status: **approved on 2026-12-23** by merging PR 2. This file records the decisions. The current values live in `packages/tokens/src`, and `packages/tokens/generated/tokens.md` lists them.
 
 93 semantic tokens: 50 color, 11 type, 12 spacing, 8 size, 8 shape and opacity, 2 shadow, 2 breakpoints. Each is there because one of the 18 approved components or six key screens needs it.
 
-## Decisions that need your approval
+## Approved decisions
 
 1. **`strong` text only goes on `strong` fills.** White text on the primary button is `color.fg.action.strong`. This gives text on fills a name without adding a word to the closed lists. The catch: `strong` text is white, so it disappears on a white page. The descriptions say so, and a phase 4 check should catch it.
-2. **One border may be lighter than 3:1.** `color.border.neutral.subtle` is for dividers and card edges only (1.29:1 light, 1.42:1 dark). The project rule asks 3:1 of all borders, which would make every card edge heavy and work against "never visually heavy". WCAG 1.4.11 asks 3:1 only of what people need to identify a control or understand a graphic. Field, checkbox and focus borders keep 3:1. If you approve, the contrast rule in `CLAUDE.md` gets this one exception.
+2. **One border may be lighter than 3:1.** `color.border.neutral.subtle` is for dividers and card edges only (1.29:1 light, 1.42:1 dark). The project rule asks 3:1 of all borders, which would make every card edge heavy and work against "never visually heavy". WCAG 1.4.11 asks 3:1 only of what people need to identify a control or understand a graphic. Field, checkbox and focus borders keep 3:1. The contrast rule in `CLAUDE.md` has this one exception.
 3. **Spacing grows between things, not inside them.** Padding inside a component is the same on a phone and a desktop. Page edges, section spacing and card gaps grow with the screen. Components then behave the same everywhere, and only the page layout adapts.
 
 ## Primitives: color
@@ -431,7 +431,8 @@ Checked on 2026-12-23:
 - [Tailwind theme variables](https://tailwindcss.com/docs/theme): breakpoints. [React Native `boxShadow`](https://reactnative.dev/docs/view-style-props): platform limits.
 - Target sizes: [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/understanding/target-size-minimum.html), [Apple](https://developer.apple.com/design/human-interface-guidelines/buttons), [Android](https://support.google.com/accessibility/android/answer/7101858). [WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html): read in its WCAG 2.1 version.
 
-Unverified until phase 3:
+Settled in phase 3:
 
-- That Uniwind handles screen-range values and shadows as planned on a real iOS and Android device.
-- Final Tailwind class names. `--color-bg-…` would give classes like `bg-bg-action-strong`; Tailwind's source also reads `--background-color-*`, which avoids the repeat but isn't in its docs.
+- **Screen ranges:** Uniwind ignores them on CSS variables on iOS and Android, so each class holds its own ranges. The iOS and Android bundles contain the right values; a real device is still unchecked.
+- **Class names:** each token gets its own class, such as `bg-action-strong`, through Tailwind's documented `@utility`.
+- **Shadows:** in the bundles for all three platforms; a real device is still unchecked.

@@ -4,7 +4,7 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Current phase
 
-Phase 2, settle the tokens. Foundations are approved in `docs/foundations.md`. The token proposal is `docs/tokens-proposal.md`; write no token files until it is approved. Update this line when the system owner confirms QA for a phase.
+Phase 3, token build. Foundations (`docs/foundations.md`) and tokens (`docs/tokens-proposal.md`) are approved. Update this line when the system owner confirms QA for a phase.
 
 0. Repo and Figma library file
 1. Foundations: brand inputs and the first component list
@@ -20,7 +20,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 
 | Path | What it is |
 | --- | --- |
-| `packages/tokens` (`@ds/tokens`) | Token source of truth, DTCG JSON. Empty until phase 2. |
+| `packages/tokens` (`@ds/tokens`) | Token source of truth, DTCG JSON in `src/`. Its [README](packages/tokens/README.md) says how to change a token. |
 | `packages/core` (`@ds/core`) | Prop contracts, types only. Empty until phase 5. |
 | `packages/ui` (`@ds/ui`) | The shared component set. Empty until phase 5. |
 | `apps/playground` | Expo app for viewing the system on web, iOS and Android. |
@@ -28,7 +28,8 @@ Don't build components before the tokens are settled. Don't start a later phase 
 ## Commands
 
 - `pnpm install`
-- `pnpm web`, `pnpm ios`, `pnpm android`: run the playground
+- `pnpm tokens`: rebuild everything that comes from the token files
+- `pnpm web`, `pnpm ios`, `pnpm android`: rebuild the tokens and run the playground
 - `pnpm typecheck`
 - `pnpm build:web`: export the web build
 
@@ -46,14 +47,16 @@ Don't build components before the tokens are settled. Don't start a later phase 
 ## Token rules
 
 - Two tiers: primitives `core.*` (raw values) and semantic tokens. App and component code uses semantic tokens only. Never use raw values or `core.*` there.
-- Until tokens exist, the playground uses layout classes only. No Tailwind default colors, sizes or type.
+- Class names come from token names: `color.bg.action.strong.hover` is `bg-action-strong-hover`. The full list is `packages/tokens/generated/tokens.md`. Tailwind's default colors, sizes and type are turned off.
+- Tokens that change with screen size switch inside their class. Don't put a screen range on a CSS variable: Uniwind ignores it on iOS and Android.
 - Name order: `color.{bg|fg|border|icon}.{intent}.{emphasis}.{state}`. Use `fg`, never `text`.
 - Closed lists: intent = neutral, action, info, success, warning, danger. Emphasis = subtle, default, strong. State = default, hover, pressed, disabled, focus. Changes need the system owner's approval.
 - Name by role, never by appearance.
 - Themes remap only the semantic tier.
 - Every semantic token has a `$description`: what it is for and what it is not for.
-- Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. The target is WCAG 2.2 AA.
-- Never edit generated output by hand. Figma variables mirror the token build.
+- Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. One exception: `color.border.neutral.subtle` (dividers, card edges) may be below 3:1. The target is WCAG 2.2 AA.
+- Never edit `packages/tokens/generated` by hand. Commit it with the source change.
+- Figma variables mirror the token build. After a token change is merged, run `generated/figma-sync.js` on the library file.
 
 ## Component rules
 

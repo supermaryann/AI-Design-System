@@ -1,5 +1,18 @@
 {
   "name": "@ds/tokens",
   "version": "0.0.0",
-  "private": true
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./generated/tokens.ts",
+    "./theme.css": "./generated/theme.css"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.8.1",
+    "typescript": "catalog:"
+  }
 }
