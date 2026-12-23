@@ -11,7 +11,7 @@ This file records what the tokens must express. It sets no token values or token
 | Type | Finance and security product with heavy data, as a site and an app |
 | Platforms | Responsive web, iOS, Android |
 | Key screens | Onboarding, dashboard, details page, processing/loading, marketing homepage, product discovery/browsing |
-| Audience | Not defined yet (see [Open questions](#open-questions)) |
+| Audience | B2B and B2C. When a choice suits one and not the other, B2B leads, because dense data is the harder case. |
 
 ## Brand inputs
 
@@ -54,9 +54,14 @@ License: SIL Open Font License 1.1, which allows use on web, iOS and Android. `@
 
 Spacious and intuitive, with one exception for data.
 
-**Proposed:** use one spacing scale with generous defaults everywhere. Only table rows use its tighter steps, and the area around the table stays spacious. Don't build a compact/comfortable switch until a real screen needs it.
+Use one spacing scale with generous defaults everywhere. Only table rows vary, with two densities:
 
-Why: a fully spacious table shows too few rows to compare. A global density switch would double the design and testing work for every component.
+- **Roomier rows** for B2C, where people check a few items at a time.
+- **Tighter rows** for B2B, where people compare many rows all day.
+
+The area around the table stays spacious in both. There is no separate B2B theme or component set, and no density setting for other components.
+
+Why: a fully spacious table shows too few rows to compare. A density setting on every component would double the design and testing work.
 
 ## Accessibility
 
@@ -105,7 +110,7 @@ On = onboarding, Da = dashboard, De = details, Pr = processing/loading, Ma = mar
 | `Card` | Grouped content, e.g. `Card.Header` | | ● | ● | | ● | ● |
 | `Alert` | Message in the page: info, success, warning, danger | ● | ● | ● | ● | | |
 | `Dialog` | Confirm a risky or final action | | | ● | | | |
-| `Table` | Rows of data to scan and compare | | ● | ● | | | |
+| `Table` | Rows of data to scan and compare, in two row densities | | ● | ● | | | |
 | `NavBar` | Main navigation | | ● | ● | | ● | ● |
 
 18 components. Build order is basic pieces, then controls, then composites.
@@ -118,10 +123,9 @@ On = onboarding, Da = dashboard, De = details, Pr = processing/loading, Ma = mar
 
 ## Open questions
 
-Neither blocks phase 2.
+This doesn't block phase 2.
 
-1. Who is the main user: consumers managing their own money, or professionals working with data all day? This affects table design most.
-2. What are the main numbers on the dashboard? This decides whether charts join the list.
+1. What are the main numbers on the dashboard? This decides whether charts join the list.
 
 ## Checked and not checked
 
