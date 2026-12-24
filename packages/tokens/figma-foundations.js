@@ -243,7 +243,7 @@ try {
   await text(intro, 'Design tokens', 'display/lg');
   await text(
     intro,
-    'The brand color is step 600. It fills the main button in light mode. Dark mode uses step 500 for fills and 400 for links and icons. This page is drawn from the variables and styles in this file, which come from the token files in the code. Change a value there, not here.',
+    'The brand color is step 600. It fills the main button. Dark mode uses the same button, with step 400 for links and icons. This page is drawn from the variables and styles in this file, which come from the token files in the code. Change a value there, not here.',
     'body/md', QUIET, 720,
   );
   await ramp(intro, 'brand');

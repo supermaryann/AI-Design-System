@@ -2,7 +2,7 @@
 
 Phase 2. Status: **approved on 2026-12-23** by merging PR 2. This file records the decisions. The current values live in `packages/tokens/src`, and `packages/tokens/generated/tokens.md` lists them.
 
-Changed since: on 2026-12-24 the brand palette moved from `#5341C5` to `#0047AB` (OKLCH hue 260). The brand values and contrast numbers below are the original ones.
+Changed since: on 2026-12-24 the brand palette moved from `#5341C5` to `#0047AB` (OKLCH hue 260). In dark mode the main button now uses `brand.600` too, with `brand.500` on hover. The brand values, those two dark mappings and the contrast numbers below are the original ones.
 
 93 semantic tokens: 50 color, 11 type, 12 spacing, 8 size, 8 shape and opacity, 2 shadow, 2 breakpoints. Each is there because one of the 18 approved components or six key screens needs it.
 

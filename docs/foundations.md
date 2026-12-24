@@ -38,7 +38,7 @@ Baseline: `#0047AB`, chosen on 2026-12-24. It replaces `#5341C5`, the phase 1 co
 Consequences for phase 2:
 
 - **Light theme:** the baseline works as is for the `action` intent.
-- **Dark theme:** the baseline can't be text, an icon or a border on a dark surface. `action` needs a lighter step from the same palette.
+- **Dark theme:** the baseline can't be text, an icon or a border on a dark surface, so those use a lighter step from the same palette. The main button keeps the baseline, as an approved exception to 3:1 (2026-12-24).
 - **Info:** the baseline is blue, so a blue `info` color could be mistaken for `action`. Pick an `info` hue that is clearly different and check the two side by side.
 
 ### Typefaces

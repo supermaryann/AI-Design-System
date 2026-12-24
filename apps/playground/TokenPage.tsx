@@ -41,8 +41,8 @@ export function TokenPage() {
               Design tokens
             </Text>
             <Note>
-              The brand color is step 600. It fills the main button in light mode. Dark mode uses step 500 for fills and 400
-              for links and icons, so both stay readable.
+              The brand color is step 600. It fills the main button. Dark mode uses the same button, with step 400
+              for links and icons so they stay readable.
             </Note>
             <ThemeSwitch />
           </View>

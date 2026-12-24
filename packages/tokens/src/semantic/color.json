@@ -81,14 +81,14 @@
             "$description": "For: Primary button, checked checkbox, progress fill. Not for: Large decorative areas; more than one primary action in a view.",
             "$value": "{core.color.brand.600}",
             "$extensions": {
-              "ds.modes": { "dark": "{core.color.brand.500}" }
+              "ds.modes": { "dark": "{core.color.brand.600}" }
             }
           },
           "hover": {
             "$description": "For: Pointer over a primary button or checked checkbox. Not for: Resting state.",
             "$value": "{core.color.brand.700}",
             "$extensions": {
-              "ds.modes": { "dark": "{core.color.brand.600}" }
+              "ds.modes": { "dark": "{core.color.brand.500}" }
             }
           },
           "pressed": {
