@@ -4,7 +4,7 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Current phase
 
-Phase 3, token build. Foundations (`docs/foundations.md`) and tokens (`docs/tokens-proposal.md`) are approved. Update this line when the system owner confirms QA for a phase.
+Phase 4, checks. Foundations (`docs/foundations.md`), tokens (`docs/tokens-proposal.md`) and the token build are approved. Update this line when the system owner confirms QA for a phase.
 
 0. Repo and Figma library file
 1. Foundations: brand inputs and the first component list
@@ -23,6 +23,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 | `packages/tokens` (`@ds/tokens`) | Token source of truth, DTCG JSON in `src/`. Its [README](packages/tokens/README.md) says how to change a token. |
 | `packages/core` (`@ds/core`) | Prop contracts, types only. Empty until phase 5. |
 | `packages/ui` (`@ds/ui`) | The shared component set. Empty until phase 5. |
+| `checks` | The automatic checks. GitHub runs them on every pull request (`.github/workflows/checks.yml`). |
 | `apps/playground` | Expo app for viewing the system on web, iOS and Android. |
 
 ## Commands
@@ -32,6 +33,8 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - `pnpm web`, `pnpm ios`, `pnpm android`: rebuild the tokens and run the playground
 - `pnpm typecheck`
 - `pnpm build:web`: export the web build
+- `pnpm check`: rebuild the tokens, then check names, descriptions, contrast, raw values and types
+- `pnpm check:rendered`: check contrast on the playground page, after `pnpm build:web`. The first time, run `pnpm exec playwright install chromium`.
 
 ## Platform rules
 
@@ -55,8 +58,9 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - Themes remap only the semantic tier.
 - Every semantic token has a `$description`: what it is for and what it is not for.
 - Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. One exception: `color.border.neutral.subtle` (dividers, card edges) may be below 3:1. The target is WCAG 2.2 AA.
+- A new foreground token needs its allowed backgrounds in `checks/tokens.mjs`. The check fails without them.
 - Never edit `packages/tokens/generated` by hand. Commit it with the source change.
-- Figma variables mirror the token build. Sync them for major visual changes, not after every merge: run `generated/figma-sync.js`, then `figma-foundations.js`, on the library file.
+- Figma variables mirror the token build. Sync them for major visual changes, not after every merge. `generated/figma-sync.js` lists the differences, and syncs when `WRITE` is `true`; then run `figma-foundations.js`. Steps: `packages/tokens/README.md`.
 
 ## Component rules
 

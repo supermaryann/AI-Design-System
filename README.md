@@ -5,12 +5,13 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Run it
 
-Needs Node 22 or later and pnpm (run `corepack enable` once if you don't have it).
+Needs Node 22.18 or later and pnpm (run `corepack enable` once if you don't have it).
 
 ```sh
 pnpm install
 pnpm web       # or: pnpm ios, pnpm android
 pnpm tokens    # after you change a token file
+pnpm check     # before you open a pull request
 ```
 
 `pnpm ios` needs Xcode on a Mac. `pnpm android` needs Android Studio.

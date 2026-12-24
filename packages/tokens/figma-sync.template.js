@@ -1,7 +1,10 @@
 //
-// Runs inside Figma (Plugin API) and makes the library file match the token files.
-// Safe to run again: it updates what differs and reports it. It never deletes;
-// variables that are no longer in the token files are listed under `notInTokens`.
+// Runs inside Figma (Plugin API) and compares the library file with the token files.
+// As it is, it only lists the differences and changes nothing. To sync, set WRITE to true
+// in the copy you paste: it then makes the file match, and is safe to run again. It never
+// deletes; what exists only in Figma is listed under `onlyInFigma`.
+const WRITE = false;
+
 const DATA = __DATA__;
 
 const CHECKSUM = __CHECKSUM__;
@@ -39,7 +42,7 @@ const COLLECTIONS = [
 ];
 
 // ---- Compare with the file and write the differences.
-const report = { created: [], updated: [], notInTokens: [] };
+const report = { missingInFigma: [], different: [], onlyInFigma: [] };
 const log = (list, name) => list.includes(name) || list.push(name);
 
 const rgba = (hex) => {
@@ -54,26 +57,51 @@ const equal = (a, b) => {
   return ['r', 'g', 'b', 'a'].every((key) => near(a[key] ?? 1, b[key] ?? 1));
 };
 
+const hex = ({ r, g, b, a = 1 }) =>
+  '#' +
+  [r, g, b, ...(a < 1 ? [a] : [])]
+    .map((part) => Math.round(part * 255).toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+
 const collections = await figma.variables.getLocalVariableCollectionsAsync();
 const variables = new Map();
 for (const variable of await figma.variables.getLocalVariablesAsync()) {
   const owner = collections.find((collection) => collection.id === variable.variableCollectionId);
   if (owner && COLLECTIONS.some(({ name }) => name === owner.name)) variables.set(variable.name, variable);
 }
+const show = (value) => {
+  if (value?.type === 'VARIABLE_ALIAS') {
+    const target = [...variables.values()].find(({ id }) => id === value.id);
+    return target?.name ?? 'a variable outside these collections';
+  }
+  return value && typeof value === 'object' ? hex(value) : String(value);
+};
 const known = new Set();
 
 for (const { name, modes } of COLLECTIONS) {
   let collection = collections.find((item) => item.name === name);
   if (!collection) {
+    log(report.missingInFigma, `collection ${name}`);
+    if (!WRITE) {
+      for (const { path } of entries[name]) log(report.missingInFigma, path);
+      continue;
+    }
     collection = figma.variables.createVariableCollection(name);
     collection.renameMode(collection.modes[0].modeId, modes[0]);
-    log(report.created, `collection ${name}`);
   }
   // Primitives stay out of the published library, so designs can only use semantic tokens.
-  if (name === 'Core' && !collection.hiddenFromPublishing) collection.hiddenFromPublishing = true;
-  const modeIds = modes.map(
-    (mode) => collection.modes.find((item) => item.name === mode)?.modeId ?? collection.addMode(mode),
-  );
+  if (name === 'Core' && !collection.hiddenFromPublishing) {
+    log(report.different, 'collection Core: published, should be hidden');
+    if (WRITE) collection.hiddenFromPublishing = true;
+  }
+  const modeIds = modes.map((mode) => {
+    const existing = collection.modes.find((item) => item.name === mode);
+    if (existing) return existing.modeId;
+    log(report.missingInFigma, `mode ${name}/${mode}`);
+    return WRITE ? collection.addMode(mode) : null;
+  });
+  for (const mode of collection.modes) if (!modes.includes(mode.name)) log(report.onlyInFigma, `mode ${name}/${mode.name}`);
 
   for (const { path, scopes, syntax, description, values } of entries[name]) {
     known.add(path);
@@ -85,39 +113,44 @@ for (const { name, modes } of COLLECTIONS) {
     let variable = variables.get(path);
     const isNew = !variable;
     if (isNew) {
+      log(report.missingInFigma, path);
+      if (!WRITE) continue;
       variable = figma.variables.createVariable(path, collection, type);
       variables.set(path, variable);
-      log(report.created, path);
     }
-    const changed = () => isNew || log(report.updated, path);
+    const changed = (what) => isNew || log(report.different, `${path}${what}`);
 
     modeIds.forEach((modeId, index) => {
+      if (modeId === null) return;
       let value = values[index] ?? first;
       if (typeof value === 'string' && value[0] === '=') {
         const source = variables.get(`core/${value.slice(1)}`);
-        if (!source) throw new Error(`${path} points to core/${value.slice(1)}, which does not exist.`);
+        if (!source && WRITE) throw new Error(`${path} points to core/${value.slice(1)}, which does not exist.`);
+        if (!source) return changed(` (${modes[index]}): code uses core/${value.slice(1)}, which is not in Figma`);
         value = figma.variables.createVariableAlias(source);
       } else if (type === 'COLOR') value = rgba(value);
       if (!equal(variable.valuesByMode[modeId], value) || isNew) {
-        variable.setValueForMode(modeId, value);
-        changed();
+        changed(` (${modes[index]}): Figma ${show(variable.valuesByMode[modeId])}, code ${show(value)}`);
+        if (WRITE) variable.setValueForMode(modeId, value);
       }
     });
     if (variable.description !== description) {
-      variable.description = description;
-      changed();
+      if (WRITE) variable.description = description;
+      changed(': description');
     }
     if ([...variable.scopes].sort().join() !== [...scopes].sort().join()) {
-      variable.scopes = scopes;
-      changed();
+      if (WRITE) variable.scopes = scopes;
+      changed(': where designers can pick it');
     }
     if (syntax && variable.codeSyntax.WEB !== syntax) {
-      for (const platform of ['WEB', 'ANDROID', 'iOS']) variable.setVariableCodeSyntax(platform, syntax);
-      changed();
+      if (WRITE) for (const platform of ['WEB', 'ANDROID', 'iOS']) variable.setVariableCodeSyntax(platform, syntax);
+      changed(': class name');
     }
   }
 }
-for (const name of variables.keys()) if (!known.has(name)) report.notInTokens.push(name);
+for (const name of variables.keys()) if (!known.has(name)) log(report.onlyInFigma, name);
+for (const { name } of collections)
+  if (!COLLECTIONS.some((item) => item.name === name)) log(report.onlyInFigma, `collection ${name}`);
 
 // Text styles take every value from variables, so they follow the Layout collection's screen mode.
 const weightNames = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold' };
@@ -128,21 +161,29 @@ for (const [path, , description, familyRef, weightRef] of DATA.type) {
     return DATA.core[`core/${ref.slice(1, cut)}`][ref.slice(cut + 1)];
   });
   const fontName = { family, style: weightNames[weight] };
-  await figma.loadFontAsync(fontName);
   let style = textStyles.find((item) => item.name === path);
   const isNew = !style;
+  if (isNew) log(report.missingInFigma, `text style ${path}`);
+  if (isNew && !WRITE) continue;
+  if (WRITE) await figma.loadFontAsync(fontName);
+  const changed = (what) => isNew || log(report.different, `text style ${path}: ${what}`);
   if (isNew) {
     style = figma.createTextStyle();
     style.name = path;
-    log(report.created, `text style ${path}`);
   }
-  if (style.fontName.family !== family || style.fontName.style !== fontName.style) style.fontName = fontName;
+  if (style.fontName.family !== family || style.fontName.style !== fontName.style) {
+    changed(`Figma ${style.fontName.family} ${style.fontName.style}, code ${family} ${fontName.style}`);
+    if (WRITE) style.fontName = fontName;
+  }
   if (isNew) {
     // Sets the unit, so the numbers in the variables are read as px and not as a percentage.
     style.lineHeight = { value: 1, unit: 'PIXELS' };
     style.letterSpacing = { value: 0, unit: 'PIXELS' };
   }
-  if (style.description !== description) style.description = description;
+  if (style.description !== description) {
+    changed('description');
+    if (WRITE) style.description = description;
+  }
   const fields = {
     fontFamily: 'font-family',
     fontWeight: 'font-weight',
@@ -152,7 +193,9 @@ for (const [path, , description, familyRef, weightRef] of DATA.type) {
   };
   for (const [field, part] of Object.entries(fields)) {
     const variable = variables.get(`${path}/${part}`);
-    if (style.boundVariables?.[field]?.id !== variable.id) style.setBoundVariable(field, variable);
+    if (variable && style.boundVariables?.[field]?.id === variable.id) continue;
+    changed(`${part} is not linked to its variable`);
+    if (WRITE) style.setBoundVariable(field, variable);
   }
 }
 
@@ -160,14 +203,23 @@ const effectStyles = await figma.getLocalEffectStylesAsync();
 for (const [path, , description, , [x, y, radius, spread]] of DATA.shadow) {
   let style = effectStyles.find((item) => item.name === path);
   const [old] = style?.effects ?? [];
-  const isSame = old && old.offset.x === x && old.offset.y === y && old.radius === radius && old.spread === spread;
+  const color = variables.get(`${path}/color`);
+  const isSame =
+    old?.type === 'DROP_SHADOW' &&
+    style.effects.length === 1 &&
+    [old.offset.x, old.offset.y, old.radius, old.spread].join() === [x, y, radius, spread].join() &&
+    old.boundVariables?.color?.id === color?.id;
   if (!style) {
+    log(report.missingInFigma, `effect style ${path}`);
+    if (!WRITE) continue;
     style = figma.createEffectStyle();
     style.name = path;
-    log(report.created, `effect style ${path}`);
-  } else if (!isSame) log(report.updated, `effect style ${path}`);
-  if (style.description !== description) style.description = description;
-  if (!isSame) {
+  } else if (!isSame) log(report.different, `effect style ${path}: shadow`);
+  if (style.description !== description) {
+    log(report.different, `effect style ${path}: description`);
+    if (WRITE) style.description = description;
+  }
+  if (!isSame && WRITE) {
     const effect = {
       type: 'DROP_SHADOW',
       color: { r: 0, g: 0, b: 0, a: 1 },
@@ -177,8 +229,15 @@ for (const [path, , description, , [x, y, radius, spread]] of DATA.shadow) {
       visible: true,
       blendMode: 'NORMAL',
     };
-    style.effects = [figma.variables.setBoundVariableForEffect(effect, 'color', variables.get(`${path}/color`))];
+    style.effects = [figma.variables.setBoundVariableForEffect(effect, 'color', color)];
   }
 }
 
-return { created: report.created.length, updated: report.updated, notInTokens: report.notInTokens };
+for (const [kind, styles, wanted] of [
+  ['text', textStyles, DATA.type],
+  ['effect', effectStyles, DATA.shadow],
+])
+  for (const { name } of styles)
+    if (!wanted.some(([path]) => path === name)) log(report.onlyInFigma, `${kind} style ${name}`);
+
+return { changed: WRITE, ...report };
