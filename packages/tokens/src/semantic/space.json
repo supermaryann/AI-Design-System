@@ -1,0 +1,70 @@
+{
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "sm": {
+        "$description": "For: Padding inside badges, menu items and small controls. Not for: Cards.",
+        "$value": "{core.space.8}"
+      },
+      "md": {
+        "$description": "For: Side padding in fields, buttons and table cells; alert padding. Not for: Page edges.",
+        "$value": "{core.space.16}"
+      },
+      "lg": {
+        "$description": "For: Padding inside cards and dialogs. Not for: Controls.",
+        "$value": "{core.space.24}"
+      }
+    },
+    "gap": {
+      "2xs": {
+        "$description": "For: Title to its subtitle, two lines in one table cell. Not for: Separate items; padding.",
+        "$value": "{core.space.2}"
+      },
+      "xs": {
+        "$description": "For: Label to its field, field to its help text. Not for: Separate items.",
+        "$value": "{core.space.4}"
+      },
+      "sm": {
+        "$description": "For: Icon to text, button to button. Not for: Fields in a form.",
+        "$value": "{core.space.8}"
+      },
+      "md": {
+        "$description": "For: Field to field, title to its content. Not for: Sections.",
+        "$value": "{core.space.16}"
+      },
+      "lg": {
+        "$description": "For: Card to card, group to group. Not for: Items inside a group.",
+        "$value": "{core.space.24}",
+        "$extensions": {
+          "ds.modes": { "medium": "{core.space.24}", "wide": "{core.space.32}" }
+        }
+      }
+    },
+    "page": {
+      "gutter": {
+        "$description": "For: Left and right page edge. Not for: Padding inside components.",
+        "$value": "{core.space.16}",
+        "$extensions": {
+          "ds.modes": { "medium": "{core.space.32}", "wide": "{core.space.48}" }
+        }
+      },
+      "section": {
+        "$description": "For: Between major page sections. Not for: Inside cards.",
+        "$value": "{core.space.48}",
+        "$extensions": {
+          "ds.modes": { "medium": "{core.space.64}", "wide": "{core.space.96}" }
+        }
+      }
+    },
+    "row": {
+      "roomy": {
+        "$description": "For: Top and bottom padding of a B2C table row: 56 px with body.md. Not for: Anything but table rows.",
+        "$value": "{core.space.16}"
+      },
+      "tight": {
+        "$description": "For: Top and bottom padding of a B2B table row: 36 px with body.sm. Not for: Anything but table rows.",
+        "$value": "{core.space.8}"
+      }
+    }
+  }
+}

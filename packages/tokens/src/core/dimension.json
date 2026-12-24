@@ -1,0 +1,107 @@
+{
+  "core": {
+    "space": {
+      "$type": "dimension",
+      "0": {
+        "$value": { "value": 0, "unit": "px" }
+      },
+      "2": {
+        "$value": { "value": 2, "unit": "px" }
+      },
+      "4": {
+        "$value": { "value": 4, "unit": "px" }
+      },
+      "8": {
+        "$value": { "value": 8, "unit": "px" }
+      },
+      "12": {
+        "$value": { "value": 12, "unit": "px" }
+      },
+      "16": {
+        "$value": { "value": 16, "unit": "px" }
+      },
+      "20": {
+        "$value": { "value": 20, "unit": "px" }
+      },
+      "24": {
+        "$value": { "value": 24, "unit": "px" }
+      },
+      "32": {
+        "$value": { "value": 32, "unit": "px" }
+      },
+      "40": {
+        "$value": { "value": 40, "unit": "px" }
+      },
+      "48": {
+        "$value": { "value": 48, "unit": "px" }
+      },
+      "64": {
+        "$value": { "value": 64, "unit": "px" }
+      },
+      "80": {
+        "$value": { "value": 80, "unit": "px" }
+      },
+      "96": {
+        "$value": { "value": 96, "unit": "px" }
+      },
+      "128": {
+        "$value": { "value": 128, "unit": "px" }
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "16": {
+        "$value": { "value": 16, "unit": "px" }
+      },
+      "20": {
+        "$value": { "value": 20, "unit": "px" }
+      },
+      "24": {
+        "$value": { "value": 24, "unit": "px" }
+      },
+      "32": {
+        "$value": { "value": 32, "unit": "px" }
+      },
+      "48": {
+        "$value": { "value": 48, "unit": "px" }
+      },
+      "640": {
+        "$value": { "value": 640, "unit": "px" }
+      },
+      "768": {
+        "$value": { "value": 768, "unit": "px" }
+      },
+      "1280": {
+        "$value": { "value": 1280, "unit": "px" }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "4": {
+        "$value": { "value": 4, "unit": "px" }
+      },
+      "8": {
+        "$value": { "value": 8, "unit": "px" }
+      },
+      "12": {
+        "$value": { "value": 12, "unit": "px" }
+      },
+      "999": {
+        "$value": { "value": 999, "unit": "px" }
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "1": {
+        "$value": { "value": 1, "unit": "px" }
+      },
+      "2": {
+        "$value": { "value": 2, "unit": "px" }
+      }
+    },
+    "opacity": {
+      "$type": "number",
+      "60": { "$value": 0.6 }
+    }
+  }
+}

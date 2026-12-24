@@ -1,0 +1,181 @@
+{
+  "type": {
+    "$type": "typography",
+    "display": {
+      "lg": {
+        "$description": "For: Marketing homepage headline, once per page. Not for: Product screens.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.semibold}",
+          "fontSize": "{core.font.size.40}",
+          "lineHeight": 1.1,
+          "letterSpacing": { "value": -1, "unit": "px" }
+        },
+        "$extensions": {
+          "ds.modes": {
+            "medium": {
+              "fontSize": "{core.font.size.48}",
+              "lineHeight": 1.0833,
+              "letterSpacing": { "value": -1.25, "unit": "px" }
+            },
+            "wide": {
+              "fontSize": "{core.font.size.60}",
+              "lineHeight": 1.0667,
+              "letterSpacing": { "value": -1.75, "unit": "px" }
+            }
+          }
+        }
+      }
+    },
+    "heading": {
+      "lg": {
+        "$description": "For: Page title; the main number on a dashboard card. Not for: More than one title per page.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.semibold}",
+          "fontSize": "{core.font.size.28}",
+          "lineHeight": 1.2857,
+          "letterSpacing": { "value": -0.5, "unit": "px" }
+        },
+        "$extensions": {
+          "ds.modes": {
+            "medium": {
+              "fontSize": "{core.font.size.32}",
+              "lineHeight": 1.25,
+              "letterSpacing": { "value": -0.6, "unit": "px" }
+            },
+            "wide": {
+              "fontSize": "{core.font.size.36}",
+              "lineHeight": 1.2222,
+              "letterSpacing": { "value": -0.75, "unit": "px" }
+            }
+          }
+        }
+      },
+      "md": {
+        "$description": "For: Section title, dialog title. Not for: Card titles.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.semibold}",
+          "fontSize": "{core.font.size.22}",
+          "lineHeight": 1.2727,
+          "letterSpacing": { "value": -0.3, "unit": "px" }
+        },
+        "$extensions": {
+          "ds.modes": {
+            "medium": {
+              "fontSize": "{core.font.size.24}",
+              "lineHeight": 1.3333,
+              "letterSpacing": { "value": -0.35, "unit": "px" }
+            },
+            "wide": {
+              "fontSize": "{core.font.size.24}",
+              "lineHeight": 1.3333,
+              "letterSpacing": { "value": -0.35, "unit": "px" }
+            }
+          }
+        }
+      },
+      "sm": {
+        "$description": "For: Card and alert title. Not for: Field labels.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.semibold}",
+          "fontSize": "{core.font.size.18}",
+          "lineHeight": 1.3333,
+          "letterSpacing": { "value": -0.1, "unit": "px" }
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$description": "For: Marketing intro text. Not for: Product screens.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.regular}",
+          "fontSize": "{core.font.size.18}",
+          "lineHeight": 1.5556,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        },
+        "$extensions": {
+          "ds.modes": {
+            "medium": {
+              "fontSize": "{core.font.size.18}",
+              "lineHeight": 1.5556,
+              "letterSpacing": { "value": 0, "unit": "px" }
+            },
+            "wide": {
+              "fontSize": "{core.font.size.20}",
+              "lineHeight": 1.6,
+              "letterSpacing": { "value": 0, "unit": "px" }
+            }
+          }
+        }
+      },
+      "md": {
+        "$description": "For: Default text, field text, roomier table rows. Not for: Labels on controls.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.regular}",
+          "fontSize": "{core.font.size.16}",
+          "lineHeight": 1.5,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        }
+      },
+      "sm": {
+        "$description": "For: Help text, captions, tighter table rows. Not for: Long reading.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.regular}",
+          "fontSize": "{core.font.size.14}",
+          "lineHeight": 1.4286,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        }
+      }
+    },
+    "label": {
+      "md": {
+        "$description": "For: Button, tab and navigation text. Not for: Paragraphs.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.medium}",
+          "fontSize": "{core.font.size.16}",
+          "lineHeight": 1.5,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        }
+      },
+      "sm": {
+        "$description": "For: Field labels, table headers, small buttons. Not for: Paragraphs.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.medium}",
+          "fontSize": "{core.font.size.14}",
+          "lineHeight": 1.4286,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        }
+      },
+      "xs": {
+        "$description": "For: Badge text. Not for: Anything longer than two or three words.",
+        "$value": {
+          "fontFamily": "{core.font.family.sans}",
+          "fontWeight": "{core.font.weight.medium}",
+          "fontSize": "{core.font.size.12}",
+          "lineHeight": 1.3333,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        }
+      }
+    },
+    "code": {
+      "md": {
+        "$description": "For: Account numbers, transaction IDs, keys, code (Geist Mono). Not for: Amounts of money; use tabular figures.",
+        "$value": {
+          "fontFamily": "{core.font.family.mono}",
+          "fontWeight": "{core.font.weight.regular}",
+          "fontSize": "{core.font.size.14}",
+          "lineHeight": 1.4286,
+          "letterSpacing": { "value": 0, "unit": "px" }
+        }
+      }
+    }
+  }
+}

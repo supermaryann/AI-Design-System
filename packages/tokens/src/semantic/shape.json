@@ -1,0 +1,43 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$description": "For: Checkbox, skeleton line. Not for: Cards.",
+      "$value": "{core.radius.4}"
+    },
+    "md": {
+      "$description": "For: Buttons, fields, selects, alerts. Not for: Page sections.",
+      "$value": "{core.radius.8}"
+    },
+    "lg": {
+      "$description": "For: Cards, dialogs, menus. Not for: Controls.",
+      "$value": "{core.radius.12}"
+    },
+    "full": {
+      "$description": "For: Badges, progress bars. Not for: Buttons.",
+      "$value": "{core.radius.999}"
+    }
+  },
+  "stroke": {
+    "$type": "dimension",
+    "default": {
+      "$description": "For: Every normal border and divider. Not for: Focus.",
+      "$value": "{core.stroke.1}"
+    },
+    "strong": {
+      "$description": "For: Focus ring, line under the selected tab. Not for: Card edges.",
+      "$value": "{core.stroke.2}"
+    },
+    "gap": {
+      "$description": "For: Space between a control and its focus ring, so the ring shows on any fill. Not for: Layout spacing.",
+      "$value": "{core.stroke.2}"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "scrim": {
+      "$description": "For: With bg.neutral.strong, dims the page behind a dialog. Not for: Disabled controls; they have their own colors.",
+      "$value": "{core.opacity.60}"
+    }
+  }
+}

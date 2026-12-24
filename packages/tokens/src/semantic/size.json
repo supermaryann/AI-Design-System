@@ -1,0 +1,47 @@
+{
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": {
+        "$description": "For: Small button or icon button in dense desktop areas. Not for: A touch target on its own; extend it to size.target.touch.",
+        "$value": "{core.size.32}"
+      },
+      "md": {
+        "$description": "For: Default height of buttons, fields and selects. Not for: Table row actions.",
+        "$value": "{core.size.48}"
+      }
+    },
+    "target": {
+      "touch": {
+        "$description": "For: Minimum touch area on iOS and Android, even when the control looks smaller. Not for: Visible size.",
+        "$value": "{core.size.48}"
+      }
+    },
+    "icon": {
+      "sm": {
+        "$description": "For: Icon beside small text and in badges. Not for: Icon buttons.",
+        "$value": "{core.size.16}"
+      },
+      "md": {
+        "$description": "For: Default icon, checkbox. Not for: Empty states.",
+        "$value": "{core.size.20}"
+      },
+      "lg": {
+        "$description": "For: Navigation icons, alert icons. Not for: Dense tables.",
+        "$value": "{core.size.24}"
+      }
+    },
+    "page": {
+      "max": {
+        "$description": "For: Widest the page content gets. Not for: Reading text.",
+        "$value": "{core.size.1280}"
+      }
+    },
+    "text": {
+      "max": {
+        "$description": "For: Widest a paragraph gets. Not for: Tables.",
+        "$value": "{core.size.640}"
+      }
+    }
+  }
+}

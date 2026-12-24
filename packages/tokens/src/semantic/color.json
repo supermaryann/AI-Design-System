@@ -1,0 +1,469 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "neutral": {
+        "default": {
+          "default": {
+            "$description": "For: Page, card, dialog, menu, field and secondary button background. Not for: Setting areas apart; use bg.neutral.subtle.",
+            "$value": "{core.color.neutral.0}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.950}" }
+            }
+          },
+          "hover": {
+            "$description": "For: Pointer over a table row, menu item, icon button or secondary button. Not for: Selected items; use bg.action.subtle.",
+            "$value": "{core.color.neutral.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.900}" }
+            }
+          },
+          "pressed": {
+            "$description": "For: The same items while pressed. Not for: Selected items.",
+            "$value": "{core.color.neutral.200}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.800}" }
+            }
+          }
+        },
+        "subtle": {
+          "default": {
+            "$description": "For: Quiet areas: table header, neutral badge, progress track, skeleton, marketing band. Not for: Page background; anything that must be noticed.",
+            "$value": "{core.color.neutral.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.900}" }
+            }
+          },
+          "disabled": {
+            "$description": "For: Fill of any disabled button or field, whatever its intent. Not for: Read-only content.",
+            "$value": "{core.color.neutral.200}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.800}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: The layer that dims the page behind a dialog, always with opacity.scrim. Not for: Solid surfaces, or anything holding text.",
+            "$value": "{core.color.neutral.950}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.950}" }
+            }
+          }
+        }
+      },
+      "action": {
+        "subtle": {
+          "default": {
+            "$description": "For: Selected row, option or filter. Not for: Hover; decoration.",
+            "$value": "{core.color.brand.50}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.950}" }
+            }
+          },
+          "hover": {
+            "$description": "For: Pointer over a selected item. Not for: Unselected items.",
+            "$value": "{core.color.brand.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.900}" }
+            }
+          },
+          "pressed": {
+            "$description": "For: A selected item while pressed. Not for: Unselected items.",
+            "$value": "{core.color.brand.200}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.800}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: Primary button, checked checkbox, progress fill. Not for: Large decorative areas; more than one primary action in a view.",
+            "$value": "{core.color.brand.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.500}" }
+            }
+          },
+          "hover": {
+            "$description": "For: Pointer over a primary button or checked checkbox. Not for: Resting state.",
+            "$value": "{core.color.brand.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.600}" }
+            }
+          },
+          "pressed": {
+            "$description": "For: A primary button or checked checkbox while pressed. Not for: Resting state.",
+            "$value": "{core.color.brand.800}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.700}" }
+            }
+          }
+        }
+      },
+      "info": {
+        "subtle": {
+          "default": {
+            "$description": "For: Info alert or badge. Not for: Actions or selection; use action.",
+            "$value": "{core.color.info.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.info.900}" }
+            }
+          }
+        }
+      },
+      "success": {
+        "subtle": {
+          "default": {
+            "$description": "For: Success alert or badge. Not for: Positive amounts of money by color alone.",
+            "$value": "{core.color.success.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.success.900}" }
+            }
+          }
+        }
+      },
+      "warning": {
+        "subtle": {
+          "default": {
+            "$description": "For: Warning alert or badge. Not for: Errors that already happened; use danger.",
+            "$value": "{core.color.warning.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.warning.900}" }
+            }
+          }
+        }
+      },
+      "danger": {
+        "subtle": {
+          "default": {
+            "$description": "For: Error alert or badge. Not for: Buttons; use bg.danger.strong.",
+            "$value": "{core.color.danger.100}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.900}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: Button that confirms a risky or final action. Not for: Alerts and badges.",
+            "$value": "{core.color.danger.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.600}" }
+            }
+          },
+          "hover": {
+            "$description": "For: Pointer over that button. Not for: Resting state.",
+            "$value": "{core.color.danger.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.700}" }
+            }
+          },
+          "pressed": {
+            "$description": "For: That button while pressed. Not for: Resting state.",
+            "$value": "{core.color.danger.800}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.800}" }
+            }
+          }
+        }
+      }
+    },
+    "fg": {
+      "neutral": {
+        "default": {
+          "default": {
+            "$description": "For: Headings, body text, table values. Not for: Text on bg.*.strong.",
+            "$value": "{core.color.neutral.900}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.50}" }
+            }
+          },
+          "disabled": {
+            "$description": "For: Text in any disabled control. Not for: Quiet text people still need to read; use fg.neutral.subtle.",
+            "$value": "{core.color.neutral.500}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.500}" }
+            }
+          }
+        },
+        "subtle": {
+          "default": {
+            "$description": "For: Help text, captions, placeholders, table headers. Not for: Disabled text; main content.",
+            "$value": "{core.color.neutral.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.400}" }
+            }
+          }
+        }
+      },
+      "action": {
+        "default": {
+          "default": {
+            "$description": "For: Links, selected tab, text-only button. Not for: Emphasis on text that does nothing.",
+            "$value": "{core.color.brand.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.400}" }
+            }
+          },
+          "hover": {
+            "$description": "For: Pointer over those. Not for: Resting state.",
+            "$value": "{core.color.brand.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.300}" }
+            }
+          },
+          "pressed": {
+            "$description": "For: Those while pressed. Not for: Resting state.",
+            "$value": "{core.color.brand.800}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.200}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: Text on bg.action.strong only. Not for: Text on any other background: it is white.",
+            "$value": "{core.color.neutral.0}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.0}" }
+            }
+          }
+        }
+      },
+      "info": {
+        "default": {
+          "default": {
+            "$description": "For: Info text, on the page or on bg.info.subtle. Not for: Links; use fg.action.",
+            "$value": "{core.color.info.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.info.300}" }
+            }
+          }
+        }
+      },
+      "success": {
+        "default": {
+          "default": {
+            "$description": "For: Success text, on the page or on bg.success.subtle. Not for: The only sign of success; add an icon or words.",
+            "$value": "{core.color.success.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.success.300}" }
+            }
+          }
+        }
+      },
+      "warning": {
+        "default": {
+          "default": {
+            "$description": "For: Warning text, on the page or on bg.warning.subtle. Not for: The only sign of a warning.",
+            "$value": "{core.color.warning.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.warning.300}" }
+            }
+          }
+        }
+      },
+      "danger": {
+        "default": {
+          "default": {
+            "$description": "For: Error text, on the page or on bg.danger.subtle. Not for: Text on bg.danger.strong; the only sign of an error.",
+            "$value": "{core.color.danger.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.300}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: Text on bg.danger.strong only. Not for: Text on any other background: it is white.",
+            "$value": "{core.color.neutral.0}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.0}" }
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "neutral": {
+        "subtle": {
+          "default": {
+            "$description": "For: Dividers and card, menu and dialog edges. Not for: The edge of a field, checkbox or any control: it is below 3:1.",
+            "$value": "{core.color.neutral.200}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.800}" }
+            }
+          }
+        },
+        "default": {
+          "default": {
+            "$description": "For: Edge of fields, checkboxes, selects and secondary buttons. Not for: Dividers; it is too heavy.",
+            "$value": "{core.color.neutral.500}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.500}" }
+            }
+          },
+          "hover": {
+            "$description": "For: The same edges under the pointer. Not for: Resting state.",
+            "$value": "{core.color.neutral.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.400}" }
+            }
+          },
+          "disabled": {
+            "$description": "For: The same edges when disabled. Not for: Quiet dividers.",
+            "$value": "{core.color.neutral.300}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.700}" }
+            }
+          }
+        }
+      },
+      "action": {
+        "default": {
+          "default": {
+            "$description": "For: Line under the selected tab, edge of a selected card. Not for: Focus; use the focus state.",
+            "$value": "{core.color.brand.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.400}" }
+            }
+          },
+          "focus": {
+            "$description": "For: Keyboard focus ring on every control, whatever its intent. Not for: Selection; decoration.",
+            "$value": "{core.color.brand.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.400}" }
+            }
+          }
+        }
+      },
+      "danger": {
+        "default": {
+          "default": {
+            "$description": "For: Edge of a field with an error. Not for: The only sign of an error; add error text.",
+            "$value": "{core.color.danger.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.400}" }
+            }
+          }
+        }
+      }
+    },
+    "icon": {
+      "neutral": {
+        "default": {
+          "default": {
+            "$description": "For: Icons that carry meaning, icon buttons. Not for: Icons on bg.*.strong.",
+            "$value": "{core.color.neutral.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.300}" }
+            }
+          },
+          "disabled": {
+            "$description": "For: Icons in any disabled control. Not for: Quiet icons people still need.",
+            "$value": "{core.color.neutral.500}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.500}" }
+            }
+          }
+        },
+        "subtle": {
+          "default": {
+            "$description": "For: Icons that support nearby text, such as search in a field. Not for: Icon-only buttons.",
+            "$value": "{core.color.neutral.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.400}" }
+            }
+          }
+        }
+      },
+      "action": {
+        "default": {
+          "default": {
+            "$description": "For: Icons in links, selected navigation, spinner. Not for: Decoration.",
+            "$value": "{core.color.brand.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.400}" }
+            }
+          },
+          "hover": {
+            "$description": "For: Pointer over those. Not for: Resting state.",
+            "$value": "{core.color.brand.700}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.300}" }
+            }
+          },
+          "pressed": {
+            "$description": "For: Those while pressed. Not for: Resting state.",
+            "$value": "{core.color.brand.800}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.brand.200}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: Icons on bg.action.strong only, such as the checkbox tick. Not for: Icons on any other background: it is white.",
+            "$value": "{core.color.neutral.0}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.0}" }
+            }
+          }
+        }
+      },
+      "info": {
+        "default": {
+          "default": {
+            "$description": "For: Info icon in an alert or badge. Not for: Actions.",
+            "$value": "{core.color.info.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.info.400}" }
+            }
+          }
+        }
+      },
+      "success": {
+        "default": {
+          "default": {
+            "$description": "For: Success icon in an alert or badge. Not for: Decoration.",
+            "$value": "{core.color.success.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.success.400}" }
+            }
+          }
+        }
+      },
+      "warning": {
+        "default": {
+          "default": {
+            "$description": "For: Warning icon in an alert or badge. Not for: Errors.",
+            "$value": "{core.color.warning.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.warning.400}" }
+            }
+          }
+        }
+      },
+      "danger": {
+        "default": {
+          "default": {
+            "$description": "For: Error icon in an alert, badge or field. Not for: Icons on bg.danger.strong.",
+            "$value": "{core.color.danger.600}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.danger.400}" }
+            }
+          }
+        },
+        "strong": {
+          "default": {
+            "$description": "For: Icons on bg.danger.strong only. Not for: Icons on any other background: it is white.",
+            "$value": "{core.color.neutral.0}",
+            "$extensions": {
+              "ds.modes": { "dark": "{core.color.neutral.0}" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

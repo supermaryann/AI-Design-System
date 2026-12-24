@@ -12,9 +12,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@ds/tokens": "workspace:*",
     "@ds/ui": "workspace:*",
+    "@expo-google-fonts/geist": "^0.4.2",
+    "@expo-google-fonts/geist-mono": "^0.4.3",
     "@expo/metro-runtime": "~58.0.19",
     "expo": "~58.1.5",
+    "expo-font": "~58.0.12",
     "expo-status-bar": "~58.0.6",
     "react": "catalog:",
     "react-dom": "19.3.0",

@@ -1,0 +1,37 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "raised": {
+      "$description": "For: Open select menu. Not for: Cards; they use a border.",
+      "$value": {
+        "color": "{core.color.neutral.950}",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 4, "unit": "px" },
+        "blur": { "value": 12, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$extensions": {
+        "ds.modes": {
+          "dark": { "color": "{core.color.neutral.1000}" }
+        },
+        "ds.opacity": { "light": 0.1, "dark": 0.4 }
+      }
+    },
+    "overlay": {
+      "$description": "For: Dialog. Not for: Anything that does not float.",
+      "$value": {
+        "color": "{core.color.neutral.950}",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 16, "unit": "px" },
+        "blur": { "value": 40, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$extensions": {
+        "ds.modes": {
+          "dark": { "color": "{core.color.neutral.1000}" }
+        },
+        "ds.opacity": { "light": 0.16, "dark": 0.56 }
+      }
+    }
+  }
+}

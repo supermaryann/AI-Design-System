@@ -1,0 +1,13 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "medium": {
+      "$description": "Where medium screens start: tablets and small laptops. Anything narrower is compact: phones.",
+      "$value": "{core.size.768}"
+    },
+    "wide": {
+      "$description": "Where wide screens start: desktop.",
+      "$value": "{core.size.1280}"
+    }
+  }
+}

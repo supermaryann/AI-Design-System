@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 @import 'uniwind';
+@import '@ds/tokens/theme.css';
 
 /* Tailwind only scans this app by default, so shared packages are listed here. */
 @source '../../packages/ui/src';
+
+/* Playground only: it shows every token, so it compiles every token class. */
+@source '../../packages/tokens/generated/tokens.ts';
