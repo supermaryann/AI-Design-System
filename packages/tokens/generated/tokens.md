@@ -21,12 +21,12 @@
 | `color.bg.neutral.subtle.default` | `bg-neutral-subtle` | #F1F1F4 | #1E1F25 | For: Quiet areas: table header, neutral badge, progress track, skeleton, marketing band. Not for: Page background; anything that must be noticed. |
 | `color.bg.neutral.subtle.disabled` | `bg-neutral-subtle-disabled` | #E2E2E7 | #2F3037 | For: Fill of any disabled button or field, whatever its intent. Not for: Read-only content. |
 | `color.bg.neutral.strong.default` | `bg-neutral-strong` | #121217 | #121217 | For: The layer that dims the page behind a dialog, always with opacity.scrim. Not for: Solid surfaces, or anything holding text. |
-| `color.bg.action.subtle.default` | `bg-action-subtle` | #F5F6FF | #1A183E | For: Selected row, option or filter. Not for: Hover; decoration. |
-| `color.bg.action.subtle.hover` | `bg-action-subtle-hover` | #E9EBFF | #26215B | For: Pointer over a selected item. Not for: Unselected items. |
-| `color.bg.action.subtle.pressed` | `bg-action-subtle-pressed` | #D4D7FF | #342782 | For: A selected item while pressed. Not for: Unselected items. |
-| `color.bg.action.strong.default` | `bg-action-strong` | #5341C5 | #6C62E3 | For: Primary button, checked checkbox, progress fill. Not for: Large decorative areas; more than one primary action in a view. |
-| `color.bg.action.strong.hover` | `bg-action-strong-hover` | #4533AA | #5341C5 | For: Pointer over a primary button or checked checkbox. Not for: Resting state. |
-| `color.bg.action.strong.pressed` | `bg-action-strong-pressed` | #342782 | #4533AA | For: A primary button or checked checkbox while pressed. Not for: Resting state. |
+| `color.bg.action.subtle.default` | `bg-action-subtle` | #F2F7FF | #081D3F | For: Selected row, option or filter. Not for: Hover; decoration. |
+| `color.bg.action.subtle.hover` | `bg-action-subtle-hover` | #E2EDFF | #082452 | For: Pointer over a selected item. Not for: Unselected items. |
+| `color.bg.action.subtle.pressed` | `bg-action-subtle-pressed` | #C6DCFF | #012C6F | For: A selected item while pressed. Not for: Unselected items. |
+| `color.bg.action.strong.default` | `bg-action-strong` | #0047AB | #2970E1 | For: Primary button, checked checkbox, progress fill. Not for: Large decorative areas; more than one primary action in a view. |
+| `color.bg.action.strong.hover` | `bg-action-strong-hover` | #00398C | #0047AB | For: Pointer over a primary button or checked checkbox. Not for: Resting state. |
+| `color.bg.action.strong.pressed` | `bg-action-strong-pressed` | #012C6F | #00398C | For: A primary button or checked checkbox while pressed. Not for: Resting state. |
 | `color.bg.info.subtle.default` | `bg-info-subtle` | #DCF1F8 | #00313D | For: Info alert or badge. Not for: Actions or selection; use action. |
 | `color.bg.success.subtle.default` | `bg-success-subtle` | #DFF3E3 | #013517 | For: Success alert or badge. Not for: Positive amounts of money by color alone. |
 | `color.bg.warning.subtle.default` | `bg-warning-subtle` | #F9EAD9 | #3F2500 | For: Warning alert or badge. Not for: Errors that already happened; use danger. |
@@ -37,9 +37,9 @@
 | `color.fg.neutral.default.default` | `fg-neutral` | #1E1F25 | #F9F9FB | For: Headings, body text, table values. Not for: Text on bg.*.strong. |
 | `color.fg.neutral.default.disabled` | `fg-neutral-disabled` | #80818A | #80818A | For: Text in any disabled control. Not for: Quiet text people still need to read; use fg.neutral.subtle. |
 | `color.fg.neutral.subtle.default` | `fg-neutral-subtle` | #5C5D66 | #A3A4AC | For: Help text, captions, placeholders, table headers. Not for: Disabled text; main content. |
-| `color.fg.action.default.default` | `fg-action` | #5341C5 | #9797FF | For: Links, selected tab, text-only button. Not for: Emphasis on text that does nothing. |
-| `color.fg.action.default.hover` | `fg-action-hover` | #4533AA | #BABDFF | For: Pointer over those. Not for: Resting state. |
-| `color.fg.action.default.pressed` | `fg-action-pressed` | #342782 | #D4D7FF | For: Those while pressed. Not for: Resting state. |
+| `color.fg.action.default.default` | `fg-action` | #0047AB | #6CA4FF | For: Links, selected tab, text-only button. Not for: Emphasis on text that does nothing. |
+| `color.fg.action.default.hover` | `fg-action-hover` | #00398C | #A2C5FF | For: Pointer over those. Not for: Resting state. |
+| `color.fg.action.default.pressed` | `fg-action-pressed` | #012C6F | #C6DCFF | For: Those while pressed. Not for: Resting state. |
 | `color.fg.action.strong.default` | `fg-action-strong` | #FFFFFF | #FFFFFF | For: Text on bg.action.strong only. Not for: Text on any other background: it is white. |
 | `color.fg.info.default.default` | `fg-info` | #005C71 | #89D0E7 | For: Info text, on the page or on bg.info.subtle. Not for: Links; use fg.action. |
 | `color.fg.success.default.default` | `fg-success` | #006430 | #93D7A5 | For: Success text, on the page or on bg.success.subtle. Not for: The only sign of success; add an icon or words. |
@@ -50,15 +50,15 @@
 | `color.border.neutral.default.default` | `border-neutral` | #80818A | #80818A | For: Edge of fields, checkboxes, selects and secondary buttons. Not for: Dividers; it is too heavy. |
 | `color.border.neutral.default.hover` | `border-neutral-hover` | #5C5D66 | #A3A4AC | For: The same edges under the pointer. Not for: Resting state. |
 | `color.border.neutral.default.disabled` | `border-neutral-disabled` | #CCCDD4 | #46474F | For: The same edges when disabled. Not for: Quiet dividers. |
-| `color.border.action.default.default` | `border-action` | #5341C5 | #9797FF | For: Line under the selected tab, edge of a selected card. Not for: Focus; use the focus state. |
-| `color.border.action.default.focus` | `border-action-focus` `outline-action-focus` | #5341C5 | #9797FF | For: Keyboard focus ring on every control, whatever its intent. Not for: Selection; decoration. |
+| `color.border.action.default.default` | `border-action` | #0047AB | #6CA4FF | For: Line under the selected tab, edge of a selected card. Not for: Focus; use the focus state. |
+| `color.border.action.default.focus` | `border-action-focus` `outline-action-focus` | #0047AB | #6CA4FF | For: Keyboard focus ring on every control, whatever its intent. Not for: Selection; decoration. |
 | `color.border.danger.default.default` | `border-danger` | #C21725 | #FF7871 | For: Edge of a field with an error. Not for: The only sign of an error; add error text. |
 | `color.icon.neutral.default.default` | `icon-neutral` | #46474F | #CCCDD4 | For: Icons that carry meaning, icon buttons. Not for: Icons on bg.*.strong. |
 | `color.icon.neutral.default.disabled` | `icon-neutral-disabled` | #80818A | #80818A | For: Icons in any disabled control. Not for: Quiet icons people still need. |
 | `color.icon.neutral.subtle.default` | `icon-neutral-subtle` | #5C5D66 | #A3A4AC | For: Icons that support nearby text, such as search in a field. Not for: Icon-only buttons. |
-| `color.icon.action.default.default` | `icon-action` | #5341C5 | #9797FF | For: Icons in links, selected navigation, spinner. Not for: Decoration. |
-| `color.icon.action.default.hover` | `icon-action-hover` | #4533AA | #BABDFF | For: Pointer over those. Not for: Resting state. |
-| `color.icon.action.default.pressed` | `icon-action-pressed` | #342782 | #D4D7FF | For: Those while pressed. Not for: Resting state. |
+| `color.icon.action.default.default` | `icon-action` | #0047AB | #6CA4FF | For: Icons in links, selected navigation, spinner. Not for: Decoration. |
+| `color.icon.action.default.hover` | `icon-action-hover` | #00398C | #A2C5FF | For: Pointer over those. Not for: Resting state. |
+| `color.icon.action.default.pressed` | `icon-action-pressed` | #012C6F | #C6DCFF | For: Those while pressed. Not for: Resting state. |
 | `color.icon.action.strong.default` | `icon-action-strong` | #FFFFFF | #FFFFFF | For: Icons on bg.action.strong only, such as the checkbox tick. Not for: Icons on any other background: it is white. |
 | `color.icon.info.default.default` | `icon-info` | #00758E | #49B7D7 | For: Info icon in an alert or badge. Not for: Actions. |
 | `color.icon.success.default.default` | `icon-success` | #007E3F | #5DC07D | For: Success icon in an alert or badge. Not for: Decoration. |

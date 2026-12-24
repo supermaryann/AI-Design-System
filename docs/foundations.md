@@ -27,19 +27,19 @@ What that means for design decisions (**Proposed**):
 
 ### Color
 
-Baseline: `#5341C5`. It is the starting point for the brand palette in phase 2.
+Baseline: `#0047AB`, chosen on 2026-12-24. It replaces `#5341C5`, the phase 1 color that phase 2 started from.
 
 | Pair | Contrast | Result |
 | --- | --- | --- |
-| `#5341C5` on white, or white on `#5341C5` | 7.17:1 | Passes for body text, buttons, icons and borders |
-| `#5341C5` on black | 2.93:1 | Fails, even for icons and borders (3:1) |
-| `#5341C5` on a sample dark surface, `#121212` | 2.61:1 | Fails, even for icons and borders (3:1) |
+| `#0047AB` on white, or white on `#0047AB` | 8.44:1 | Passes for body text, buttons, icons and borders |
+| `#0047AB` on black | 2.49:1 | Fails, even for icons and borders (3:1) |
+| `#0047AB` on a sample dark surface, `#121212` | 2.22:1 | Fails, even for icons and borders (3:1) |
 
 Consequences for phase 2:
 
 - **Light theme:** the baseline works as is for the `action` intent.
 - **Dark theme:** the baseline can't be text, an icon or a border on a dark surface. `action` needs a lighter step from the same palette.
-- **Info:** the baseline is a blue-violet, so a blue `info` color could be mistaken for `action`. Pick an `info` hue that is clearly different and check the two side by side.
+- **Info:** the baseline is blue, so a blue `info` color could be mistaken for `action`. Pick an `info` hue that is clearly different and check the two side by side.
 
 ### Typefaces
 
