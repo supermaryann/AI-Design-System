@@ -1,0 +1,60 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Design system checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - id: install
+        run: pnpm install --frozen-lockfile
+
+      # Each check runs even when an earlier one fails, so one run shows everything.
+      - name: Generated token files are up to date
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          pnpm tokens
+          if [ -n "$(git status --porcelain packages/tokens/generated)" ]; then
+            git diff --stat packages/tokens/generated
+            echo "::error::Run 'pnpm tokens' and commit packages/tokens/generated with your change."
+            exit 1
+          fi
+      - name: Token names, descriptions and contrast
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check:tokens
+      - name: No raw values or primitives in components and apps
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint
+      - name: The lint rules work
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck
+      - name: Web build
+        id: web
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm build:web
+      - name: Contrast on the rendered page
+        if: ${{ !cancelled() && steps.web.outcome == 'success' }}
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          pnpm check:rendered
