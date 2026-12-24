@@ -256,7 +256,7 @@ const statuses = [
 ];
 const actions = [
   { label: 'Continue', box: 'bg-action-strong', text: 'fg-action-strong' },
-  { label: 'Cancel', box: 'bg-neutral border-stroke-default border-neutral', text: 'fg-neutral' },
+  { label: 'Cancel', box: 'bg-neutral border-stroke-default border-neutral', text: 'fg-action-strong' },
   { label: 'Delete', box: 'bg-danger-strong', text: 'fg-danger-strong' },
   { label: 'Disabled', box: 'bg-neutral-subtle-disabled', text: 'fg-neutral-disabled' },
 ];
