@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./generated/tokens.ts",
+    "./reference": "./generated/reference.ts",
     "./theme.css": "./generated/theme.css"
   },
   "scripts": {

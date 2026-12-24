@@ -189,6 +189,37 @@ ${semanticNames
 export type TokenName = keyof typeof tokens;
 `;
 
+// ---------------------------------------------------------------- reference.ts
+
+const coreValue = (name) => {
+  const { $type, $value } = light.get(name);
+  return $type === 'dimension' ? $value.value : $value;
+};
+
+function describe(name) {
+  const { $description } = light.get(name);
+  const [, use, avoid] = /^For: (.+?)\.? Not for: (.+?)\.?$/.exec($description) ?? [null, $description, ''];
+  const source = (mode) => byMode[mode].get(name).original.$value.slice('{core.color.'.length, -1);
+  const sources = typeOf(name) === 'color' ? { light: source('light'), dark: source('dark') } : {};
+  return { use, avoid, ...sources };
+}
+
+const referenceTs = `// ${banner}
+//
+// For pages that document the system, such as the playground. Never use it in components or apps.
+
+import type { TokenName } from './tokens';
+
+export const core: Record<string, string | number> = {
+${coreNames.map((name) => `  '${name}': ${JSON.stringify(coreValue(name))},`).join('\n')}
+};
+
+/** What each token is for, and the primitive behind each color. */
+export const reference: Record<TokenName, { use: string; avoid: string; light?: string; dark?: string }> = {
+${semanticNames.map((name) => `  '${name}': ${JSON.stringify(describe(name))},`).join('\n')}
+};
+`;
+
 // ---------------------------------------------------------------- tokens.md
 
 const show = (value) =>
@@ -322,10 +353,34 @@ const figmaSync = `// ${banner}\n${syncSource.replace('__DATA__', () => data).re
 // ---------------------------------------------------------------- write
 
 await mkdir(new URL('generated/', root), { recursive: true });
-const files = { 'theme.css': themeCss, 'tokens.ts': tokensTs, 'tokens.md': tokensMd, 'figma-sync.js': figmaSync };
+const files = {
+  'theme.css': themeCss,
+  'tokens.ts': tokensTs,
+  'reference.ts': referenceTs,
+  'tokens.md': tokensMd,
+  'figma-sync.js': figmaSync,
+};
+
+// Reports what changed since the last build, so an edit that was never saved is easy to spot.
+const entriesIn = (content) => new Map([...content.matchAll(/^  '([^']+)': (.*),$/gm)].map(([, name, value]) => [name, value]));
+const readOld = (file) => readFile(new URL(`generated/${file}`, root), 'utf8').catch(() => '');
+const changesIn = async (file) => {
+  const [before, after] = [entriesIn(await readOld(file)), entriesIn(files[file])];
+  const changed = [...new Set([...before.keys(), ...after.keys()])].filter((name) => before.get(name) !== after.get(name));
+  return changed.map((name) => ({ name, before: before.get(name) ?? 'none', after: after.get(name) ?? 'removed' }));
+};
+const coreChanges = (await changesIn('reference.ts')).filter(({ name }) => name.startsWith('core.'));
+const semanticChanges = await changesIn('tokens.ts');
+
 for (const [file, content] of Object.entries(files)) {
   await writeFile(new URL(`generated/${file}`, root), content);
 }
 
-console.log(`Built ${semanticNames.length} semantic tokens and ${coreNames.length} primitives:`);
-for (const file of Object.keys(files)) console.log(`  packages/tokens/generated/${file}`);
+console.log(`Built ${semanticNames.length} semantic tokens and ${coreNames.length} primitives in packages/tokens/generated.`);
+if (coreChanges.length + semanticChanges.length === 0) {
+  console.log('No values changed since the last build. If you just edited a token file, check that it is saved.');
+} else {
+  console.log('Changed since the last build:');
+  for (const { name, before, after } of coreChanges) console.log(`  ${name}: ${before} -> ${after}`);
+  for (const { name } of semanticChanges) console.log(`  ${name}`);
+}
