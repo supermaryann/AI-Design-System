@@ -18,7 +18,7 @@ Don't edit `generated/`; the next build overwrites it.
 2. Run `pnpm tokens`. It lists what changed, or says that nothing did. If the playground is running, it updates by itself. A primitive can be used in one mode only: brand 600 fills the main button in light mode, brand 500 in dark.
 3. Check contrast in light and dark until CI does it (phase 4).
 4. Commit `src` and `generated` together.
-5. After the merge, sync Figma.
+5. After the merge, sync Figma if the visual change is major. Smaller changes wait for the next sync.
 
 To point a token at a different primitive, edit it in `src/semantic`. The dark value, and values for medium and wide screens, sit next to the main one under `ds.modes`.
 
@@ -35,6 +35,8 @@ Designs and code use the names, so this breaks things. Deprecate first, then rem
 Figma's variables API for scripts needs an Enterprise plan, so the sync runs inside the file: ask Claude to run `generated/figma-sync.js` on the library file through the Figma connector. It checks its own data before writing, changes only what differs, and never deletes. It lists variables that are no longer in the token files.
 
 Then run `figma-foundations.js` the same way. It redraws the Foundations page from the variables and styles in the file. It replaces only its own frame, so don't add anything inside that frame.
+
+Figma's color picker shows fewer colors than the Foundations page, on purpose: it offers `bg` tokens for frame fills, `fg` for text, `border` for strokes and `icon` for shapes and strokes. `core` colors never appear there, because designs use semantic tokens only. The Variables panel lists them all.
 
 ## Two choices to know about
 

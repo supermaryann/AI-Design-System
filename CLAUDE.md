@@ -56,7 +56,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - Every semantic token has a `$description`: what it is for and what it is not for.
 - Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. One exception: `color.border.neutral.subtle` (dividers, card edges) may be below 3:1. The target is WCAG 2.2 AA.
 - Never edit `packages/tokens/generated` by hand. Commit it with the source change.
-- Figma variables mirror the token build. After a token change is merged, run `generated/figma-sync.js`, then `figma-foundations.js`, on the library file.
+- Figma variables mirror the token build. Sync them for major visual changes, not after every merge: run `generated/figma-sync.js`, then `figma-foundations.js`, on the library file.
 
 ## Component rules
 
