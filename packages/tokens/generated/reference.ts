@@ -11,7 +11,7 @@ export const core: Record<string, string | number> = {
   'core.color.brand.300': "#BABDFF",
   'core.color.brand.400': "#9797FF",
   'core.color.brand.500': "#6C62E3",
-  'core.color.brand.600': "#9D92F0",
+  'core.color.brand.600': "#5341C5",
   'core.color.brand.700': "#4533AA",
   'core.color.brand.800': "#342782",
   'core.color.brand.900': "#26215B",

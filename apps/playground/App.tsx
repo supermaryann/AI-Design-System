@@ -28,5 +28,3 @@ export default function App() {
     </>
   );
 }
-
-export const rawColor = '#FF0000';

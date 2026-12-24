@@ -21,7 +21,7 @@
       --color-bg-action-subtle: #F5F6FF;
       --color-bg-action-subtle-hover: #E9EBFF;
       --color-bg-action-subtle-pressed: #D4D7FF;
-      --color-bg-action-strong: #9D92F0;
+      --color-bg-action-strong: #5341C5;
       --color-bg-action-strong-hover: #4533AA;
       --color-bg-action-strong-pressed: #342782;
       --color-bg-info-subtle: #DCF1F8;
@@ -34,7 +34,7 @@
       --color-fg-neutral: #1E1F25;
       --color-fg-neutral-disabled: #80818A;
       --color-fg-neutral-subtle: #5C5D66;
-      --color-fg-action: #9D92F0;
+      --color-fg-action: #5341C5;
       --color-fg-action-hover: #4533AA;
       --color-fg-action-pressed: #342782;
       --color-fg-action-strong: #FFFFFF;
@@ -47,13 +47,13 @@
       --color-border-neutral: #80818A;
       --color-border-neutral-hover: #5C5D66;
       --color-border-neutral-disabled: #CCCDD4;
-      --color-border-action: #9D92F0;
-      --color-border-action-focus: #9D92F0;
+      --color-border-action: #5341C5;
+      --color-border-action-focus: #5341C5;
       --color-border-danger: #C21725;
       --color-icon-neutral: #46474F;
       --color-icon-neutral-disabled: #80818A;
       --color-icon-neutral-subtle: #5C5D66;
-      --color-icon-action: #9D92F0;
+      --color-icon-action: #5341C5;
       --color-icon-action-hover: #4533AA;
       --color-icon-action-pressed: #342782;
       --color-icon-action-strong: #FFFFFF;
@@ -76,7 +76,7 @@
       --color-bg-action-subtle-hover: #26215B;
       --color-bg-action-subtle-pressed: #342782;
       --color-bg-action-strong: #6C62E3;
-      --color-bg-action-strong-hover: #9D92F0;
+      --color-bg-action-strong-hover: #5341C5;
       --color-bg-action-strong-pressed: #4533AA;
       --color-bg-info-subtle: #00313D;
       --color-bg-success-subtle: #013517;
