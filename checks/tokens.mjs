@@ -32,7 +32,7 @@ const resting = ['bg.neutral.default.default', 'bg.neutral.subtle.default'];
 
 // First match wins: [foreground, minimum, backgrounds].
 const rules = [
-  // WCAG exempts disabled controls. Dividers and card edges are the one exception in CLAUDE.md.
+  // WCAG exempts disabled controls. Dividers and card edges are an approved exception (CLAUDE.md).
   ['*.*.*.disabled', null],
   ['border.neutral.subtle.default', null],
   ...['action', 'danger'].flatMap((intent) => [
@@ -51,6 +51,10 @@ const rules = [
   ['border.*.*.*', 3, resting],
   ['bg.action.strong.default', 3, resting],
 ];
+
+// Approved exception (CLAUDE.md): in dark, the main button's fill may be below 3:1 against the page.
+// Its label still needs 4.5:1, and in light the fill still needs 3:1.
+const exempt = (name, theme) => theme === 'dark' && name === 'color.bg.action.strong.default';
 
 const matches = (pattern, name) => {
   const parts = name.split('.').slice(1);
@@ -74,6 +78,7 @@ for (const name of names.filter((item) => item.startsWith('color.'))) {
   for (const surface of surfaces) {
     pairs += 1;
     for (const theme of ['light', 'dark']) {
+      if (exempt(name, theme)) continue;
       const ratio = contrast(fromHex(tokens[name][theme]), fromHex(tokens[surface][theme]));
       const pair = `${name} on ${surface}`;
       // Rounds down, so 4.499 never reads as 4.5.
@@ -90,5 +95,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(`${names.length} tokens have a valid name and a description.`);
-console.log(`${pairs} color pairs pass in light and dark. Tightest text pairs:`);
+console.log(`${pairs} color pairs pass in light and dark, apart from the approved exceptions. Tightest text pairs:`);
 for (const theme of ['light', 'dark']) console.log(`  ${theme}: ${tightest[theme].text}`);

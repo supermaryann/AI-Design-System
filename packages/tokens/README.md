@@ -15,7 +15,7 @@ Don't edit `generated/`; the next build overwrites it.
 ## Change a value
 
 1. Edit it in `src/core`, for example `core.color.brand.600` in `src/core/color.json`. Every token that points to it changes too.
-2. Run `pnpm tokens`. It lists what changed, or says that nothing did. If the playground is running, it updates by itself. A primitive can be used in one mode only: brand 600 fills the main button in light mode, brand 500 in dark.
+2. Run `pnpm tokens`. It lists what changed, or says that nothing did. If the playground is running, it updates by itself. A primitive can be used in one mode only: brand 400 colors links in dark mode, brand 600 in light.
 3. Run `pnpm check:tokens`. It checks contrast in light and dark, and so does every pull request.
 4. Commit `src` and `generated` together.
 5. After the merge, sync Figma if the visual change is major. Smaller changes wait for the next sync.

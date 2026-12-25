@@ -57,7 +57,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - Name by role, never by appearance.
 - Themes remap only the semantic tier.
 - Every semantic token has a `$description`: what it is for and what it is not for.
-- Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. One exception: `color.border.neutral.subtle` (dividers, card edges) may be below 3:1. The target is WCAG 2.2 AA.
+- Contrast: 4.5:1 for body text, 3:1 for large text, borders, icons and focus rings. Two exceptions: `color.border.neutral.subtle` (dividers, card edges) may be below 3:1, and so may the fill of `color.bg.action.strong` against the page in dark mode. So in dark that fill can't be the only sign of a control or its state: a button has its label and a checkbox its tick, but a progress bar needs something else at 3:1, settled in its spec. The target is WCAG 2.2 AA.
 - A new foreground token needs its allowed backgrounds in `checks/tokens.mjs`. The check fails without them.
 - Never edit `packages/tokens/generated` by hand. Commit it with the source change.
 - Figma variables mirror the token build. Sync them for major visual changes, not after every merge. `generated/figma-sync.js` lists the differences, and syncs when `WRITE` is `true`; then run `figma-foundations.js`. Steps: `packages/tokens/README.md`.

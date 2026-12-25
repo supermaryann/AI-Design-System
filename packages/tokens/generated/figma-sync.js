@@ -8,7 +8,7 @@ const WRITE = false;
 
 const DATA = {
 core: {
-"core/color/brand": {"50":"#F5F6FF","100":"#E9EBFF","200":"#D4D7FF","300":"#BABDFF","400":"#9797FF","500":"#6C62E3","600":"#5341C5","700":"#4533AA","800":"#342782","900":"#26215B","950":"#1A183E"},
+"core/color/brand": {"50":"#F2F7FF","100":"#E2EDFF","200":"#C6DCFF","300":"#A2C5FF","400":"#5797FF","500":"#1464DE","600":"#0047AB","700":"#00398C","800":"#012C6F","900":"#082452","950":"#081D3F"},
 "core/color/neutral": {"0":"#FFFFFF","50":"#F9F9FB","100":"#F1F1F4","200":"#E2E2E7","300":"#CCCDD4","400":"#A3A4AC","500":"#80818A","600":"#5C5D66","700":"#46474F","800":"#2F3037","900":"#1E1F25","950":"#121217","1000":"#000000"},
 "core/color/info": {"50":"#EFF9FC","100":"#DCF1F8","200":"#B9E3F1","300":"#89D0E7","400":"#49B7D7","500":"#0095B5","600":"#00758E","700":"#005C71","800":"#004858","900":"#00313D","950":"#001F27"},
 "core/color/success": {"50":"#F0FAF2","100":"#DFF3E3","200":"#BEE7C8","300":"#93D7A5","400":"#5DC07D","500":"#259F56","600":"#007E3F","700":"#006430","800":"#004E24","900":"#013517","950":"#03210E"},
@@ -34,8 +34,8 @@ Color: [
 ["action/subtle/default","bg-action-subtle","For: Selected row, option or filter. Not for: Hover; decoration.","=color/brand/50","=color/brand/950"],
 ["action/subtle/hover","bg-action-subtle-hover","For: Pointer over a selected item. Not for: Unselected items.","=color/brand/100","=color/brand/900"],
 ["action/subtle/pressed","bg-action-subtle-pressed","For: A selected item while pressed. Not for: Unselected items.","=color/brand/200","=color/brand/800"],
-["action/strong/default","bg-action-strong","For: Primary button, checked checkbox, progress fill. Not for: Large decorative areas; more than one primary action in a view.","=color/brand/600","=color/brand/500"],
-["action/strong/hover","bg-action-strong-hover","For: Pointer over a primary button or checked checkbox. Not for: Resting state.","=color/brand/700","=color/brand/600"],
+["action/strong/default","bg-action-strong","For: Primary button, checked checkbox, progress fill. Not for: Large decorative areas; more than one primary action in a view.","=color/brand/600"],
+["action/strong/hover","bg-action-strong-hover","For: Pointer over a primary button or checked checkbox. Not for: Resting state.","=color/brand/700","=color/brand/500"],
 ["action/strong/pressed","bg-action-strong-pressed","For: A primary button or checked checkbox while pressed. Not for: Resting state.","=color/brand/800","=color/brand/700"],
 ["info/subtle/default","bg-info-subtle","For: Info alert or badge. Not for: Actions or selection; use action.","=color/info/100","=color/info/900"],
 ["success/subtle/default","bg-success-subtle","For: Success alert or badge. Not for: Positive amounts of money by color alone.","=color/success/100","=color/success/900"],
@@ -148,7 +148,7 @@ shadow: [
 ]
 };
 
-const CHECKSUM = 3525819282;
+const CHECKSUM = 2618885095;
 
 let checksum = 0;
 for (const character of JSON.stringify(DATA)) checksum = (checksum * 31 + character.codePointAt(0)) >>> 0;
