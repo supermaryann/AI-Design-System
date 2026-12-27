@@ -15,7 +15,7 @@ core: {
 "core/color/warning": {"50":"#FDF6EE","100":"#F9EAD9","200":"#F3D5B3","300":"#EABA82","400":"#DA9845","500":"#B97500","600":"#915B00","700":"#734700","800":"#5A3700","900":"#3F2500","950":"#281600"},
 "core/color/danger": {"50":"#FFF4F3","100":"#FFE6E4","200":"#FFCDC8","300":"#FFABA3","400":"#FF7871","500":"#E64343","600":"#C21725","700":"#9D0418","800":"#7A0812","900":"#520D0F","950":"#340909"},
 "core/space": {"0":0,"2":2,"4":4,"8":8,"12":12,"16":16,"20":20,"24":24,"32":32,"40":40,"48":48,"64":64,"80":80,"96":96,"128":128},
-"core/size": {"16":16,"20":20,"24":24,"32":32,"48":48,"640":640,"768":768,"1280":1280},
+"core/size": {"8":8,"16":16,"20":20,"24":24,"32":32,"48":48,"640":640,"768":768,"1280":1280},
 "core/radius": {"4":4,"8":8,"12":12,"999":999},
 "core/stroke": {"1":1,"2":2},
 "core/opacity": {"60":60},
@@ -64,7 +64,7 @@ Color: [
 ["neutral/default/default","border-neutral","For: Edge of fields, checkboxes, selects and secondary buttons. Not for: Dividers; it is too heavy.","=color/neutral/500"],
 ["neutral/default/hover","border-neutral-hover","For: The same edges under the pointer. Not for: Resting state.","=color/neutral/600","=color/neutral/400"],
 ["neutral/default/disabled","border-neutral-disabled","For: The same edges when disabled. Not for: Quiet dividers.","=color/neutral/300","=color/neutral/700"],
-["action/default/default","border-action","For: Line under the selected tab, edge of a selected card. Not for: Focus; use the focus state.","=color/brand/600","=color/brand/400"],
+["action/default/default","border-action","For: Line under the selected tab, edge of a selected card, edge of a progress fill or checked checkbox. Not for: Focus; use the focus state.","=color/brand/600","=color/brand/400"],
 ["action/default/focus","border-action-focus","For: Keyboard focus ring on every control, whatever its intent. Not for: Selection; decoration.","=color/brand/600","=color/brand/400"],
 ["danger/default/default","border-danger","For: Edge of a field with an error. Not for: The only sign of an error; add error text.","=color/danger/600","=color/danger/400"]
 ]],
@@ -111,10 +111,12 @@ Layout: [
 ["icon/sm","size-icon-sm","For: Icon beside small text and in badges. Not for: Icon buttons.","=size/16"],
 ["icon/md","size-icon-md","For: Default icon, checkbox. Not for: Empty states.","=size/20"],
 ["icon/lg","size-icon-lg","For: Navigation icons, alert icons. Not for: Dense tables.","=size/24"],
+["track/md","h-track-md","For: Height of a progress bar. Not for: Dividers; use stroke.default.","=size/8"],
 ["page/max","max-w-page-max","For: Widest the page content gets. Not for: Reading text.","=size/1280"],
 ["text/max","max-w-text-max","For: Widest a paragraph gets. Not for: Tables.","=size/640"]
 ]],
 ["space", ["GAP"], [
+["inset/xs","p-inset-xs","For: Top and bottom padding of a badge, space above and below a skeleton line. Not for: Side padding; controls.","=space/4"],
 ["inset/sm","p-inset-sm","For: Padding inside badges, menu items and small controls. Not for: Cards.","=space/8"],
 ["inset/md","p-inset-md","For: Side padding in fields, buttons and table cells; alert padding. Not for: Page edges.","=space/16"],
 ["inset/lg","p-inset-lg","For: Padding inside cards and dialogs. Not for: Controls.","=space/24"],
@@ -148,7 +150,7 @@ shadow: [
 ]
 };
 
-const CHECKSUM = 2618885095;
+const CHECKSUM = 2158668321;
 
 let checksum = 0;
 for (const character of JSON.stringify(DATA)) checksum = (checksum * 31 + character.codePointAt(0)) >>> 0;

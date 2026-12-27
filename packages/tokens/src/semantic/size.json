@@ -31,6 +31,12 @@
         "$value": "{core.size.24}"
       }
     },
+    "track": {
+      "md": {
+        "$description": "For: Height of a progress bar. Not for: Dividers; use stroke.default.",
+        "$value": "{core.size.8}"
+      }
+    },
     "page": {
       "max": {
         "$description": "For: Widest the page content gets. Not for: Reading text.",

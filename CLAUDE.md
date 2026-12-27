@@ -4,7 +4,7 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Current phase
 
-Phase 5, component specs (`docs/specs`). Foundations (`docs/foundations.md`), tokens (`docs/tokens-proposal.md`), the token build and the checks are approved. Update this line when the system owner confirms QA for a phase.
+Phase 5, components: specs (`docs/specs`), then code. The six basic pieces are specified and built. Next: specs for the controls. Foundations (`docs/foundations.md`), tokens (`docs/tokens-proposal.md`), the token build and the checks are approved. Update this line when the system owner confirms QA for a phase.
 
 0. Repo and Figma library file
 1. Foundations: brand inputs and the first component list
@@ -21,11 +21,12 @@ Don't build components before the tokens are settled. Don't start a later phase 
 | Path | What it is |
 | --- | --- |
 | `packages/tokens` (`@ds/tokens`) | Token source of truth, DTCG JSON in `src/`. Its [README](packages/tokens/README.md) says how to change a token. |
-| `packages/core` (`@ds/core`) | Prop contracts, types only. Empty until phase 5. |
-| `packages/ui` (`@ds/ui`) | The shared component set. Empty until phase 5. |
+| `packages/core` (`@ds/core`) | Prop contracts, types only. |
+| `packages/ui` (`@ds/ui`) | The shared component set. |
 | `docs/specs` | One spec for each component, approved before its code. Its [README](docs/specs/README.md) has the rules they share. |
 | `checks` | The automatic checks. GitHub runs them on every pull request (`.github/workflows/checks.yml`). |
-| `apps/playground` | Expo app for viewing the system on web, iOS and Android. |
+| `apps/playground` | Expo app for viewing the tokens and components on web, iOS and Android. |
+| `apps/storybook` | Storybook, on web only: stories, their tests and the usage docs. `Example/` stories come from Storybook's installer and aren't part of the system. |
 
 ## Commands
 
@@ -35,7 +36,10 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - `pnpm typecheck`
 - `pnpm build:web`: export the web build
 - `pnpm check`: rebuild the tokens, then check names, descriptions, contrast, raw values and types
-- `pnpm check:rendered`: check contrast on the playground page, after `pnpm build:web`. The first time, run `pnpm exec playwright install chromium`.
+- `pnpm storybook`: open Storybook
+- `pnpm test:stories`: run the stories as tests in a real browser
+- `pnpm build:storybook`: export Storybook
+- `pnpm check:rendered`: check contrast on the playground page and the stories, after `pnpm build:web` and `pnpm build:storybook`. The first time, run `pnpm exec playwright install chromium`.
 
 ## Platform rules
 
@@ -43,7 +47,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - Prop contracts live in `@ds/core`. Every platform file is checked against its contract with `satisfies`.
 - Web runs through Expo (Metro). Uniwind does not officially support Next.js.
 - Web output comes from React Native Web, so check rendered HTML semantics, keyboard use and screen readers on web for every component.
-- Shared packages that use classes must be listed with `@source` in `apps/playground/global.css`, or their styles are missing.
+- Shared packages that use classes must be listed with `@source` in the `global.css` of both apps, or their styles are missing.
 - `withUniwindConfig` stays the outermost Metro wrapper.
 - Shared dependency versions live in the `catalog` in `pnpm-workspace.yaml`. Keep one version of React and React Native, matched to the Expo SDK.
 - `uniwind-types.d.ts` is generated. Commit it, don't edit it.
@@ -78,3 +82,21 @@ Don't build components before the tokens are settled. Don't start a later phase 
 - Check tool and version claims against current docs. Mark what you can't check as unverified.
 - Solve the problem asked with the smallest change. One review pass per request.
 - End each deliverable with a short QA prompt: what to check, where and how.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

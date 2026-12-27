@@ -2,6 +2,10 @@
   "space": {
     "$type": "dimension",
     "inset": {
+      "xs": {
+        "$description": "For: Top and bottom padding of a badge, space above and below a skeleton line. Not for: Side padding; controls.",
+        "$value": "{core.space.4}"
+      },
       "sm": {
         "$description": "For: Padding inside badges, menu items and small controls. Not for: Cards.",
         "$value": "{core.space.8}"

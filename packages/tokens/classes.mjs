@@ -43,6 +43,7 @@ const rules = [
   ['size.control', 1, { ...height, ...box }],
   ['size.target', 1, { 'min-h': ['min-height'], 'min-w': ['min-width'], ...box }],
   ['size.icon', 1, box],
+  ['size.track', 1, { h: ['height'], 'min-w': ['min-width'] }],
   ['size.page', 1, { 'max-w': ['max-width'] }],
   ['size.text', 1, { 'max-w': ['max-width'] }],
   ['radius', 1, { rounded: ['border-radius'] }],

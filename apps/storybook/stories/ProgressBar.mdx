@@ -1,0 +1,46 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ProgressBarStories from './ProgressBar.stories';
+
+<Meta of={ProgressBarStories} />
+
+# ProgressBar
+
+Shows how far a task has come when the amount is known.
+
+<Canvas of={ProgressBarStories.Default} />
+
+## Use it for
+
+- Uploads and checks with known steps
+- Onboarding progress, with `valueText="Step 2 of 5"`
+
+## Don't use it for
+
+- Unknown progress: use `Spinner`
+- A score or a budget
+- A made-up percentage
+- A failed task: replace the bar with an `Alert`
+
+## Example
+
+```tsx
+<ProgressBar label="Uploading documents" value={60} />
+<ProgressBar label="Setting up your account" value={2} max={5} valueText="Step 2 of 5" />
+```
+
+## Good to know
+
+- The label and the value are always visible. In dark mode the fill also has a lighter edge.
+- The screen announces when the task ends or fails.
+
+The reasons behind these rules are in `docs/specs/progress-bar.md`.
+
+## Props
+
+<Controls of={ProgressBarStories.Default} />
+
+## Variants
+
+<Canvas of={ProgressBarStories.Steps} />
+
+<Canvas of={ProgressBarStories.Edges} />

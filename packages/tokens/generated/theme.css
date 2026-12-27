@@ -457,12 +457,48 @@
   height: 24px;
 }
 
+@utility h-track-md {
+  height: 8px;
+}
+
+@utility min-w-track-md {
+  min-width: 8px;
+}
+
 @utility max-w-page-max {
   max-width: 1280px;
 }
 
 @utility max-w-text-max {
   max-width: 640px;
+}
+
+@utility p-inset-xs {
+  padding: 4px;
+}
+
+@utility px-inset-xs {
+  padding-inline: 4px;
+}
+
+@utility py-inset-xs {
+  padding-block: 4px;
+}
+
+@utility pt-inset-xs {
+  padding-top: 4px;
+}
+
+@utility pr-inset-xs {
+  padding-right: 4px;
+}
+
+@utility pb-inset-xs {
+  padding-bottom: 4px;
+}
+
+@utility pl-inset-xs {
+  padding-left: 4px;
 }
 
 @utility p-inset-sm {

@@ -1,0 +1,49 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as SkeletonStories from './Skeleton.stories';
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+Gray shapes where content will appear, so the page doesn't jump when it loads.
+
+<Canvas of={SkeletonStories.Default} />
+
+## Use it for
+
+- Dashboard cards, tables and details pages, where the layout is known before the data
+
+## Don't use it for
+
+- A short save: use `Spinner`
+- Known progress: use `ProgressBar`
+- Content that may turn out empty
+
+## Example
+
+```tsx
+<Text emphasis="subtle">Loading accounts</Text>
+<View aria-busy className="gap-md">
+  <Skeleton.Text variant="heading.sm" className="w-1/2" />
+  <Skeleton.Text lines={3} />
+  <Skeleton.Block className="aspect-video" />
+</View>
+```
+
+## Good to know
+
+- The shapes are faint, so always show visible text as well.
+- Give `Skeleton.Text` the `variant` of the text it stands in for. Then nothing moves when the text arrives.
+- `Skeleton.Block` has no size of its own. Set it with `className`.
+
+The reasons behind these rules are in `docs/specs/skeleton.md`.
+
+## Props
+
+<Controls of={SkeletonStories.Default} />
+
+## Variants
+
+<Canvas of={SkeletonStories.Card} />
+
+<Canvas of={SkeletonStories.Lines} />

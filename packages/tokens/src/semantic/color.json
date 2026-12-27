@@ -322,7 +322,7 @@
       "action": {
         "default": {
           "default": {
-            "$description": "For: Line under the selected tab, edge of a selected card. Not for: Focus; use the focus state.",
+            "$description": "For: Line under the selected tab, edge of a selected card, edge of a progress fill or checked checkbox. Not for: Focus; use the focus state.",
             "$value": "{core.color.brand.600}",
             "$extensions": {
               "ds.modes": { "dark": "{core.color.brand.400}" }

@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short status label.
+
+<Canvas of={BadgeStories.Default} />
+
+## Use it for
+
+- The state of one thing: an account, a transaction, a document
+- One to three words that make sense without the color, such as "Blocked"
+
+## Don't use it for
+
+- Something to press
+- A count or a filter
+- A message that needs a sentence: use `Alert`
+
+## Example
+
+```tsx
+<Badge intent="success">Verified</Badge>
+```
+
+## Good to know
+
+- The icon comes with the status, so the same status always looks the same.
+- If the label alone is unclear, nearby text gives the subject, such as a column headed "Status".
+
+The reasons behind these rules are in `docs/specs/badge.md`.
+
+## Props
+
+<Controls of={BadgeStories.Default} />
+
+## Variants
+
+<Canvas of={BadgeStories.Statuses} />

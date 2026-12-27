@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as TextStories from './Text.stories';
+
+<Meta of={TextStories} />
+
+# Text
+
+All type in the product, including amounts and IDs.
+
+<Canvas of={TextStories.Default} />
+
+## Use it for
+
+- Every string on screen
+- Headings: pick a `variant` for the look and a `headingLevel` for screen readers
+- Amounts in columns and totals, with `tabularNumbers`
+- Account numbers and transaction IDs, with `variant="code.md"` and `selectable`
+
+## Don't use it for
+
+- Links: use `Link`
+- Status labels: use `Badge`
+- Button labels: `Button` draws its own
+- Cutting amounts, IDs, errors or legal text with `numberOfLines`
+
+## Example
+
+```tsx
+<Text variant="heading.lg" headingLevel={1}>Account overview</Text>
+<Text variant="heading.lg" tabularNumbers>$48,210.50</Text>
+<Text variant="body.sm" emphasis="subtle">Updated 2 minutes ago</Text>
+```
+
+## Good to know
+
+- A screen has one level 1 heading, and levels aren't skipped.
+- `emphasis="strong"` is white. Use it only on the matching solid fill.
+
+The reasons behind these rules are in `docs/specs/text.md`.
+
+## Props
+
+<Controls of={TextStories.Default} />
+
+## Variants
+
+<Canvas of={TextStories.Variants} />
+
+<Canvas of={TextStories.Colors} />
+
+<Canvas of={TextStories.Nested} />
