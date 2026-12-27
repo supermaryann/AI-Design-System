@@ -83,7 +83,9 @@ None of the basic pieces takes focus or reacts to a press. Anything pressable is
 ### Done means
 
 - Contract in `@ds/core`, component in `@ds/ui`, checked with `satisfies`
-- Playground story with every variant, in light and dark
+- Storybook story with every variant, in light and dark. Storybook is set up with the first component build and runs on web only.
+- The rendered contrast check covers the stories. Today it opens only the playground page.
+- The same variants in the playground app, for checking on iOS and Android
 - Tests for the behaviour the spec describes
 - Usage doc from the spec's "Use it" and "Don't use it" lists
 - Manual checks: VoiceOver on iOS and Mac, TalkBack on Android, web at 200% text size
