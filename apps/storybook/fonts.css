@@ -1,0 +1,17 @@
+/* One file per weight, under the same names the tokens and the app use. */
+@font-face {
+  font-family: Geist_400Regular;
+  src: url('@expo-google-fonts/geist/400Regular/Geist_400Regular.ttf');
+}
+@font-face {
+  font-family: Geist_500Medium;
+  src: url('@expo-google-fonts/geist/500Medium/Geist_500Medium.ttf');
+}
+@font-face {
+  font-family: Geist_600SemiBold;
+  src: url('@expo-google-fonts/geist/600SemiBold/Geist_600SemiBold.ttf');
+}
+@font-face {
+  font-family: GeistMono_400Regular;
+  src: url('@expo-google-fonts/geist-mono/400Regular/GeistMono_400Regular.ttf');
+}

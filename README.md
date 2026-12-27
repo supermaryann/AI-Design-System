@@ -10,6 +10,7 @@ Needs Node 22.18 or later and pnpm (run `corepack enable` once if you don't have
 ```sh
 pnpm install
 pnpm web       # or: pnpm ios, pnpm android
+pnpm storybook # components and their usage docs, web only
 pnpm tokens    # after you change a token file
 pnpm check     # before you open a pull request
 ```

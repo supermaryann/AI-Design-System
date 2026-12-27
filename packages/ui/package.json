@@ -10,16 +10,21 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ds/core": "workspace:*"
+    "@ds/core": "workspace:*",
+    "lucide-react-native": "^1.96.0"
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-svg": "*",
+    "uniwind": "*"
   },
   "devDependencies": {
     "@types/react": "catalog:",
     "react": "catalog:",
     "react-native": "catalog:",
-    "typescript": "catalog:"
+    "react-native-svg": "catalog:",
+    "typescript": "catalog:",
+    "uniwind": "catalog:"
   }
 }

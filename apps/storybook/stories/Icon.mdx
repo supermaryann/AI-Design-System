@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as IconStories from './Icon.stories';
+
+<Meta of={IconStories} />
+
+# Icon
+
+One icon from the approved list, at a set size.
+
+<Canvas of={IconStories.Default} />
+
+## Use it for
+
+- Next to text, to make it quicker to scan
+- Alone, when the meaning is clear and it has a `label`
+
+## Don't use it for
+
+- Something to press: use `IconButton`
+- Decoration, logos or illustrations
+
+## Example
+
+```tsx
+<Icon name="success" intent="success" />
+<Icon name="warning" intent="warning" label="Needs attention" />
+```
+
+## Good to know
+
+- Without a `label`, screen readers skip the icon. Leave it out only when nearby text says the same.
+- The list is short on purpose. The spec of a component that needs a new icon adds it.
+
+The reasons behind these rules are in `docs/specs/icon.md`.
+
+## Props
+
+<Controls of={IconStories.Default} />
+
+## Variants
+
+<Canvas of={IconStories.NamesAndSizes} />
+
+<Canvas of={IconStories.Colors} />

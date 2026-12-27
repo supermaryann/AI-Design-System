@@ -53,8 +53,17 @@ jobs:
         id: web
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm build:web
-      - name: Contrast on the rendered page
-        if: ${{ !cancelled() && steps.web.outcome == 'success' }}
-        run: |
-          pnpm exec playwright install --with-deps --only-shell chromium
-          pnpm check:rendered
+      - name: Storybook build
+        id: storybook
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm build:storybook
+      - name: Browser for the next two checks
+        id: browser
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Components behave as their specs say
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: pnpm test:stories
+      - name: Contrast on the rendered pages
+        if: ${{ !cancelled() && steps.web.outcome == 'success' && steps.storybook.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: pnpm check:rendered

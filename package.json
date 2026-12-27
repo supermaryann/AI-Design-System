@@ -12,9 +12,12 @@
     "ios": "pnpm tokens && pnpm --filter playground ios",
     "android": "pnpm tokens && pnpm --filter playground android",
     "build:web": "pnpm tokens && pnpm --filter playground build:web",
+    "storybook": "pnpm tokens && pnpm --filter storybook-web storybook",
+    "build:storybook": "pnpm tokens && pnpm --filter storybook-web build-storybook",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . && node checks/css.mjs",
     "test": "node --test \"checks/*.test.mjs\"",
+    "test:stories": "pnpm --filter storybook-web test",
     "check:tokens": "node checks/tokens.mjs",
     "check:rendered": "node checks/rendered.mjs",
     "check": "pnpm tokens && pnpm check:tokens && pnpm lint && pnpm test && pnpm typecheck"
@@ -22,6 +25,7 @@
   "devDependencies": {
     "@typescript-eslint/parser": "^8.77.0",
     "eslint": "^10.17.0",
+    "eslint-plugin-storybook": "^11.1.0",
     "playwright": "^1.66.1",
     "typescript": "catalog:"
   }

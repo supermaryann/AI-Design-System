@@ -32,18 +32,16 @@ The rule for a filled shape without its own text: keep the cobalt fill and add a
 - **`Checkbox`:** its spec comes with the controls and starts from this rule. When checked, the edge outlines the box, and the white tick (8.43:1 on the fill) shows the state.
 - **`Button`:** no edge. Its label identifies it, which is the approved exception.
 
-## Proposed tokens
-
-Not in the token files yet. They are added, with these descriptions, in the first build pull request after approval.
+## Tokens added for these pieces
 
 | Token | Value | Class | Description | Why nothing existing fits |
 | --- | --- | --- | --- | --- |
 | `space.inset.xs` | 4 | `py-inset-xs` and the other padding classes | For: Top and bottom padding of a badge, space above and below a skeleton line. Not for: Side padding; controls. | The smallest padding is 8, which makes a badge 32 px tall, as tall as a small button. With 4 it is 24. |
 | `size.track.md` | 8 | `h-track-md` | For: Height of a progress bar. Not for: Dividers; use stroke.default. | The smallest size is 16. |
 
-`size.track.md` also needs a new primitive, `core.size.8`, and a class rule in `packages/tokens/classes.mjs`.
+`size.track.md` also added a primitive, `core.size.8`.
 
-One description changes. `color.border.action.default.default` becomes: "For: Line under the selected tab, edge of a selected card, edge of a progress fill or checked checkbox. Not for: Focus; use the focus state."
+One description changed. `color.border.action.default.default` is now: "For: Line under the selected tab, edge of a selected card, edge of a progress fill or checked checkbox. Not for: Focus; use the focus state."
 
 ## Rules for every component
 
@@ -83,8 +81,8 @@ None of the basic pieces takes focus or reacts to a press. Anything pressable is
 ### Done means
 
 - Contract in `@ds/core`, component in `@ds/ui`, checked with `satisfies`
-- Storybook story with every variant, in light and dark. Storybook is set up with the first component build and runs on web only.
-- The rendered contrast check covers the stories. Today it opens only the playground page.
+- Storybook story with every variant, in light and dark. Storybook runs on web only.
+- The rendered contrast check covers the stories.
 - The same variants in the playground app, for checking on iOS and Android
 - Tests for the behaviour the spec describes
 - Usage doc from the spec's "Use it" and "Don't use it" lists
@@ -99,8 +97,10 @@ Checked on 2026-12-27:
 - [WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [WCAG 2.2.2](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html) and the [`progressbar` role](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role).
 - Lucide 1.96.0 has the four icons listed in the Icon spec. Expo SDK 58 pins `react-native-svg` 15.16.0, which `lucide-react-native` accepts.
 
-Unverified until the first build:
+Checked in the first build, on web only: token colors reach icons and spinners through `withUniwind`.
+
+Still unverified:
 
 - How VoiceOver and TalkBack read each piece
 - Tabular figures on real iOS and Android devices
-- Passing token colors to icons and spinners through Uniwind's `withUniwind`. Its source supports this, but we haven't run it.
+- Icon and spinner colors on real iOS and Android devices

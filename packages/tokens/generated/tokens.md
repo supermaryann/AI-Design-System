@@ -2,7 +2,7 @@
 
 # Tokens
 
-93 semantic tokens. Sizes are in px. Compact, medium and wide are screen ranges: medium starts at 768, wide at 1280. Type reads as font file, size/line height, letter spacing.
+95 semantic tokens. Sizes are in px. Compact, medium and wide are screen ranges: medium starts at 768, wide at 1280. Type reads as font file, size/line height, letter spacing.
 
 ## Breakpoint
 
@@ -50,7 +50,7 @@
 | `color.border.neutral.default.default` | `border-neutral` | #80818A | #80818A | For: Edge of fields, checkboxes, selects and secondary buttons. Not for: Dividers; it is too heavy. |
 | `color.border.neutral.default.hover` | `border-neutral-hover` | #5C5D66 | #A3A4AC | For: The same edges under the pointer. Not for: Resting state. |
 | `color.border.neutral.default.disabled` | `border-neutral-disabled` | #CCCDD4 | #46474F | For: The same edges when disabled. Not for: Quiet dividers. |
-| `color.border.action.default.default` | `border-action` | #0047AB | #5797FF | For: Line under the selected tab, edge of a selected card. Not for: Focus; use the focus state. |
+| `color.border.action.default.default` | `border-action` | #0047AB | #5797FF | For: Line under the selected tab, edge of a selected card, edge of a progress fill or checked checkbox. Not for: Focus; use the focus state. |
 | `color.border.action.default.focus` | `border-action-focus` `outline-action-focus` | #0047AB | #5797FF | For: Keyboard focus ring on every control, whatever its intent. Not for: Selection; decoration. |
 | `color.border.danger.default.default` | `border-danger` | #C21725 | #FF7871 | For: Edge of a field with an error. Not for: The only sign of an error; add error text. |
 | `color.icon.neutral.default.default` | `icon-neutral` | #46474F | #CCCDD4 | For: Icons that carry meaning, icon buttons. Not for: Icons on bg.*.strong. |
@@ -106,6 +106,7 @@
 | `size.icon.sm` | `size-icon-sm` | 16 | 16 | 16 | For: Icon beside small text and in badges. Not for: Icon buttons. |
 | `size.icon.md` | `size-icon-md` | 20 | 20 | 20 | For: Default icon, checkbox. Not for: Empty states. |
 | `size.icon.lg` | `size-icon-lg` | 24 | 24 | 24 | For: Navigation icons, alert icons. Not for: Dense tables. |
+| `size.track.md` | `h-track-md` `min-w-track-md` | 8 | 8 | 8 | For: Height of a progress bar. Not for: Dividers; use stroke.default. |
 | `size.page.max` | `max-w-page-max` | 1280 | 1280 | 1280 | For: Widest the page content gets. Not for: Reading text. |
 | `size.text.max` | `max-w-text-max` | 640 | 640 | 640 | For: Widest a paragraph gets. Not for: Tables. |
 
@@ -113,6 +114,7 @@
 
 | Token | Classes | Compact | Medium | Wide | Use |
 | --- | --- | --- | --- | --- | --- |
+| `space.inset.xs` | `p-inset-xs` `px-inset-xs` `py-inset-xs` `pt-inset-xs` `pr-inset-xs` `pb-inset-xs` `pl-inset-xs` | 4 | 4 | 4 | For: Top and bottom padding of a badge, space above and below a skeleton line. Not for: Side padding; controls. |
 | `space.inset.sm` | `p-inset-sm` `px-inset-sm` `py-inset-sm` `pt-inset-sm` `pr-inset-sm` `pb-inset-sm` `pl-inset-sm` | 8 | 8 | 8 | For: Padding inside badges, menu items and small controls. Not for: Cards. |
 | `space.inset.md` | `p-inset-md` `px-inset-md` `py-inset-md` `pt-inset-md` `pr-inset-md` `pb-inset-md` `pl-inset-md` | 16 | 16 | 16 | For: Side padding in fields, buttons and table cells; alert padding. Not for: Page edges. |
 | `space.inset.lg` | `p-inset-lg` `px-inset-lg` `py-inset-lg` `pt-inset-lg` `pr-inset-lg` `pb-inset-lg` `pl-inset-lg` | 24 | 24 | 24 | For: Padding inside cards and dialogs. Not for: Controls. |
