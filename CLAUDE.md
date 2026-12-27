@@ -4,7 +4,7 @@ One component set for responsive web, iOS and Android, built with Expo, React Na
 
 ## Current phase
 
-Phase 4, checks. Foundations (`docs/foundations.md`), tokens (`docs/tokens-proposal.md`) and the token build are approved. Update this line when the system owner confirms QA for a phase.
+Phase 5, component specs (`docs/specs`). Foundations (`docs/foundations.md`), tokens (`docs/tokens-proposal.md`), the token build and the checks are approved. Update this line when the system owner confirms QA for a phase.
 
 0. Repo and Figma library file
 1. Foundations: brand inputs and the first component list
@@ -23,6 +23,7 @@ Don't build components before the tokens are settled. Don't start a later phase 
 | `packages/tokens` (`@ds/tokens`) | Token source of truth, DTCG JSON in `src/`. Its [README](packages/tokens/README.md) says how to change a token. |
 | `packages/core` (`@ds/core`) | Prop contracts, types only. Empty until phase 5. |
 | `packages/ui` (`@ds/ui`) | The shared component set. Empty until phase 5. |
+| `docs/specs` | One spec for each component, approved before its code. Its [README](docs/specs/README.md) has the rules they share. |
 | `checks` | The automatic checks. GitHub runs them on every pull request (`.github/workflows/checks.yml`). |
 | `apps/playground` | Expo app for viewing the system on web, iOS and Android. |
 
